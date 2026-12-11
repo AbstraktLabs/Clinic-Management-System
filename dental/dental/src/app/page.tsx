@@ -4,13 +4,10 @@ import { useEffect } from "react";
 import Hero from "./components/Hero";
 import Values from "./components/Values";
 import Emergency from "./components/Emergency";
-import Testimonials from "./components/Testimonials";
 import Services from "./components/Services";
 import BeforeAfterSlider from "./components/BeforeAfterSlider";
-import Comfort from "./components/Comfort";
 import Doctors from "./components/Doctors";
 import BrushingHighlight from "./components/BrushingHighlight";
-import ClosingCta from "./components/ClosingCta";
 import Faq from "./components/Faq";
 import Contact from "./components/Contact";
 import { getOrganizationBySlug } from "@/lib/api";
@@ -50,7 +47,6 @@ export default function Home() {
       <Hero />
       <Services tenantSlug={ORG_SLUG} />
       <Values />
-      <Comfort />
       <BeforeAfterSlider
         beforeImage="/images/before-after/before.png"
         afterImage="/images/before-after/after.png"
@@ -58,10 +54,8 @@ export default function Home() {
         afterLabel="After"
       />
       <Doctors tenantSlug={ORG_SLUG} />
-      <Testimonials />
       <Emergency />
       <BrushingHighlight />
-      <ClosingCta />
       <Faq />
       <Contact />
     </main>
