@@ -33,7 +33,7 @@ const values = [
 
 export default function Values() {
   return (
-    <section className="values-section section-space" aria-labelledby="values-heading">
+    <section id="about" className="values-section section-space" aria-labelledby="values-heading">
       <div className="site-container">
         <h2 id="values-heading" className="display center">
           Care that starts with <span className="tick">listening</span>

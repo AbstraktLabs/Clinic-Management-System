@@ -2,7 +2,6 @@
 
 import { useEffect } from "react";
 import Hero from "./components/Hero";
-import Welcome from "./components/Welcome";
 import Values from "./components/Values";
 import Emergency from "./components/Emergency";
 import Testimonials from "./components/Testimonials";
@@ -49,19 +48,18 @@ export default function Home() {
   return (
     <main id="main-content" className="dental-home">
       <Hero />
-      <Welcome />
-      <Values />
-      <Emergency />
-      <Testimonials />
       <Services tenantSlug={ORG_SLUG} />
+      <Values />
+      <Comfort />
       <BeforeAfterSlider
         beforeImage="/images/before-after/before.png"
         afterImage="/images/before-after/after.png"
         beforeLabel="Before"
         afterLabel="After"
       />
-      <Comfort />
       <Doctors tenantSlug={ORG_SLUG} />
+      <Testimonials />
+      <Emergency />
       <BrushingHighlight />
       <ClosingCta />
       <Faq />
