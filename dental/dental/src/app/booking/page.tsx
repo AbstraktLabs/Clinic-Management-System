@@ -50,7 +50,7 @@ interface RawDoctor {
 }
 
 const inputClass =
-  "w-full rounded-xl border border-slate-900/10 bg-white px-3.5 py-2.5 text-[0.9rem] text-slate-900 outline-none transition-colors placeholder:text-slate-400 focus:border-[#466b59]";
+  "w-full rounded-xl border border-neutral-900/10 bg-white px-3.5 py-2.5 text-[0.9rem] text-neutral-900 outline-none transition-colors placeholder:text-neutral-400 focus:border-[#1f4a38]";
 
 function BookingForm() {
   const searchParams = useSearchParams();
@@ -359,27 +359,27 @@ function BookingForm() {
   const selectedOutlet = outlets.find((o) => o.id === form.locationId);
 
   return (
-    <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#f7f9f5] via-white to-white">
+    <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#ffffff] via-white to-white">
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <ToothOutline className="absolute -left-16 top-24 h-64 w-64 text-[#466b59]/10 -rotate-12" />
-        <ToothOutline className="absolute -right-20 top-[28rem] h-80 w-80 text-[#a7bda9]/30 rotate-12" />
-        <ToothbrushOutline className="absolute left-[8%] bottom-16 h-40 w-40 text-[#a7bda9]/30 -rotate-6" />
-        <SparkleOutline className="absolute right-[12%] top-16 h-10 w-10 text-[#466b59]/70" />
-        <SparkleOutline className="absolute left-[20%] top-[42%] h-6 w-6 text-[#466b59]/60" />
-        <CircleRing className="absolute right-[6%] bottom-[8%] h-56 w-56 text-[#466b59]/10" />
+        <ToothOutline className="absolute -left-16 top-24 h-64 w-64 text-[#1f4a38]/10 -rotate-12" />
+        <ToothOutline className="absolute -right-20 top-[28rem] h-80 w-80 text-[#1f4a38]/15 rotate-12" />
+        <ToothbrushOutline className="absolute left-[8%] bottom-16 h-40 w-40 text-[#1f4a38]/15 -rotate-6" />
+        <SparkleOutline className="absolute right-[12%] top-16 h-10 w-10 text-[#1f4a38]/70" />
+        <SparkleOutline className="absolute left-[20%] top-[42%] h-6 w-6 text-[#1f4a38]/60" />
+        <CircleRing className="absolute right-[6%] bottom-[8%] h-56 w-56 text-[#1f4a38]/10" />
       </div>
 
       <div className="relative mx-auto max-w-3xl px-6 pb-24 pt-32 lg:px-8 lg:pt-40">
         <div className="text-center">
-          <p className="text-sm font-medium uppercase tracking-[0.25em] text-[#466b59]">
+          <p className="text-sm font-medium uppercase tracking-[0.25em] text-[#1f4a38]">
             Book an Appointment
           </p>
 
-          <h1 className="mt-5 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
+          <h1 className="mt-5 text-4xl font-semibold tracking-tight text-neutral-900 sm:text-5xl">
             Let's get your smile scheduled
           </h1>
 
-          <p className="mx-auto mt-4 max-w-lg text-[1rem] leading-relaxed text-slate-600">
+          <p className="mx-auto mt-4 max-w-lg text-[1rem] leading-relaxed text-neutral-600">
             Select your preferred outlet, service, and dentist, and we&apos;ll
             confirm your appointment shortly.
           </p>
@@ -387,26 +387,26 @@ function BookingForm() {
 
         <div className="mt-12">
           {submitted ? (
-            <div className="flex flex-col items-center rounded-3xl border border-slate-900/5 bg-white/90 p-10 text-center shadow-[0_20px_60px_-15px_rgba(47,74,61,0.15)] backdrop-blur-sm sm:p-14">
+            <div className="flex flex-col items-center rounded-3xl border border-neutral-900/5 bg-white/90 p-10 text-center shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08)] backdrop-blur-sm sm:p-14">
               <div className="flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
                 <CheckCircle2 className="h-7 w-7" strokeWidth={2} />
               </div>
-              <h2 className="mt-6 text-2xl font-semibold text-slate-900">
+              <h2 className="mt-6 text-2xl font-semibold text-neutral-900">
                 Appointment requested
               </h2>
-              <p className="mt-2 max-w-sm text-[0.95rem] text-slate-600">
+              <p className="mt-2 max-w-sm text-[0.95rem] text-neutral-600">
                 Thanks, {form.name.split(" ")[0] || "there"}. We&apos;ll reach
                 out at {form.phone || form.email} to confirm your{" "}
                 {form.date ? `${form.date} ` : ""}appointment for{" "}
-                <span className="font-semibold text-slate-900">{form.service}</span>
+                <span className="font-semibold text-neutral-900">{form.service}</span>
                 {selectedOutlet ? ` at our ${selectedOutlet.name} branch` : ""}.
               </p>
 
-              <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#d3ded0]/80 bg-[#f7f9f5]/70 p-4 text-left text-xs text-[#466b59] max-w-md shadow-sm">
-                <Clock className="h-4 w-4 shrink-0 text-[#466b59] mt-0.5" strokeWidth={2} />
+              <div className="mt-6 flex items-start gap-3 rounded-2xl border border-[#e5e5e5]/80 bg-[#ffffff]/70 p-4 text-left text-xs text-[#1f4a38] max-w-md shadow-sm">
+                <Clock className="h-4 w-4 shrink-0 text-[#1f4a38] mt-0.5" strokeWidth={2} />
                 <div>
-                  <span className="font-semibold block text-[#466b59] text-[0.85rem] mb-0.5">Please Arrive 15–20 Minutes Early</span>
-                  <span className="text-slate-600 leading-relaxed block">
+                  <span className="font-semibold block text-[#1f4a38] text-[0.85rem] mb-0.5">Please Arrive 15–20 Minutes Early</span>
+                  <span className="text-neutral-600 leading-relaxed block">
                     To ensure smooth check-in and avoid missing your appointment slot, please plan to arrive at least 15 to 20 minutes prior to your scheduled time.
                   </span>
                 </div>
@@ -414,7 +414,7 @@ function BookingForm() {
 
               <button
                 onClick={() => setSubmitted(false)}
-                className="mt-8 text-[0.9rem] font-medium text-[#466b59] underline-offset-4 hover:underline"
+                className="mt-8 text-[0.9rem] font-medium text-[#1f4a38] underline-offset-4 hover:underline"
               >
                 Book another appointment
               </button>
@@ -422,14 +422,14 @@ function BookingForm() {
           ) : (
             <form
               onSubmit={handleSubmit}
-              className="rounded-3xl border border-slate-900/5 bg-white/90 p-8 shadow-[0_20px_60px_-15px_rgba(47,74,61,0.15)] backdrop-blur-sm sm:p-10"
+              className="rounded-3xl border border-neutral-900/5 bg-white/90 p-8 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.08)] backdrop-blur-sm sm:p-10"
             >
               <div className="grid gap-6 sm:grid-cols-2">
                 {/* Outlet Select */}
                 {outlets.length > 0 && (
                   <label className="block sm:col-span-2">
-                    <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-slate-600">
-                      <MapPin className="h-3.5 w-3.5 text-[#466b59]" strokeWidth={2} />
+                    <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-neutral-600">
+                      <MapPin className="h-3.5 w-3.5 text-[#1f4a38]" strokeWidth={2} />
                       Select Clinic Outlet
                     </span>
                     <select
@@ -448,8 +448,8 @@ function BookingForm() {
                 )}
 
                 <label className="block">
-                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-slate-600">
-                    <User className="h-3.5 w-3.5 text-[#466b59]" strokeWidth={2} />
+                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-neutral-600">
+                    <User className="h-3.5 w-3.5 text-[#1f4a38]" strokeWidth={2} />
                     Full name
                   </span>
                   <input
@@ -463,8 +463,8 @@ function BookingForm() {
                 </label>
 
                 <label className="block">
-                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-slate-600">
-                    <Phone className="h-3.5 w-3.5 text-[#466b59]" strokeWidth={2} />
+                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-neutral-600">
+                    <Phone className="h-3.5 w-3.5 text-[#1f4a38]" strokeWidth={2} />
                     Phone number
                   </span>
                   <input
@@ -478,8 +478,8 @@ function BookingForm() {
                 </label>
 
                 <label className="block sm:col-span-2">
-                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-slate-600">
-                    <Mail className="h-3.5 w-3.5 text-[#466b59]" strokeWidth={2} />
+                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-neutral-600">
+                    <Mail className="h-3.5 w-3.5 text-[#1f4a38]" strokeWidth={2} />
                     Email
                   </span>
                   <input
@@ -495,8 +495,8 @@ function BookingForm() {
                 {/* Category Filter */}
                 {categories.length > 1 && (
                   <label className="block">
-                    <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-slate-600">
-                      <Layers className="h-3.5 w-3.5 text-[#466b59]" strokeWidth={2} />
+                    <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-neutral-600">
+                      <Layers className="h-3.5 w-3.5 text-[#1f4a38]" strokeWidth={2} />
                       Category
                     </span>
                     <select
@@ -516,8 +516,8 @@ function BookingForm() {
 
                 {/* Service Select */}
                 <label className={categories.length > 1 ? "block" : "block sm:col-span-2"}>
-                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-slate-600">
-                    <Stethoscope className="h-3.5 w-3.5 text-[#466b59]" strokeWidth={2} />
+                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-neutral-600">
+                    <Stethoscope className="h-3.5 w-3.5 text-[#1f4a38]" strokeWidth={2} />
                     Service
                   </span>
                   <select
@@ -543,12 +543,12 @@ function BookingForm() {
                 {/* Preferred Dentist */}
                 <label className="block sm:col-span-2">
                   <div className="flex items-center justify-between mb-1.5">
-                    <span className="flex items-center gap-1.5 text-[0.8rem] font-medium text-slate-600">
-                      <User className="h-3.5 w-3.5 text-[#466b59]" strokeWidth={2} />
+                    <span className="flex items-center gap-1.5 text-[0.8rem] font-medium text-neutral-600">
+                      <User className="h-3.5 w-3.5 text-[#1f4a38]" strokeWidth={2} />
                       Preferred dentist
                     </span>
                     {availableDentists.length > 1 && (
-                      <span className="text-[0.7rem] text-[#466b59] font-medium">
+                      <span className="text-[0.7rem] text-[#1f4a38] font-medium">
                         {availableDentists.length - 1} available
                       </span>
                     )}
@@ -572,8 +572,8 @@ function BookingForm() {
                 </label>
 
                 <label className="block">
-                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-slate-600">
-                    <Calendar className="h-3.5 w-3.5 text-[#466b59]" strokeWidth={2} />
+                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-neutral-600">
+                    <Calendar className="h-3.5 w-3.5 text-[#1f4a38]" strokeWidth={2} />
                     Preferred date
                   </span>
                   <input
@@ -586,8 +586,8 @@ function BookingForm() {
                 </label>
 
                 <label className="block">
-                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-slate-600">
-                    <Clock className="h-3.5 w-3.5 text-[#466b59]" strokeWidth={2} />
+                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-neutral-600">
+                    <Clock className="h-3.5 w-3.5 text-[#1f4a38]" strokeWidth={2} />
                     Preferred time
                   </span>
                   <input
@@ -600,7 +600,7 @@ function BookingForm() {
                 </label>
 
                 <label className="block sm:col-span-2">
-                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-slate-600">
+                  <span className="mb-1.5 flex items-center gap-1.5 text-[0.8rem] font-medium text-neutral-600">
                     Notes (optional)
                   </span>
                   <textarea
@@ -623,9 +623,9 @@ function BookingForm() {
               <button
                 type="submit"
                 disabled={loading || loadingOutletData}
-                className="group relative mt-8 h-12 w-full overflow-hidden rounded-full border border-[#466b59] sm:w-auto disabled:opacity-60 cursor-pointer"
+                className="group relative mt-8 h-12 w-full overflow-hidden rounded-full border border-[#1f4a38] sm:w-auto disabled:opacity-60 cursor-pointer"
               >
-                <div className="inline-flex h-12 w-full items-center justify-center bg-[#466b59] px-10 text-[0.95rem] font-medium text-white transition-transform duration-300 group-hover:-translate-y-full">
+                <div className="inline-flex h-12 w-full items-center justify-center bg-[#1f4a38] px-10 text-[0.95rem] font-medium text-white transition-transform duration-300 group-hover:-translate-y-full">
                   {loading ? (
                     <span className="flex items-center gap-2">
                       <Loader2 className="h-4 w-4 animate-spin" />
@@ -636,7 +636,7 @@ function BookingForm() {
                   )}
                 </div>
 
-                <div className="absolute inset-0 inline-flex h-12 w-full translate-y-full items-center justify-center bg-white px-10 text-[0.95rem] font-medium text-slate-900 transition-transform duration-300 group-hover:translate-y-0">
+                <div className="absolute inset-0 inline-flex h-12 w-full translate-y-full items-center justify-center bg-white px-10 text-[0.95rem] font-medium text-neutral-900 transition-transform duration-300 group-hover:translate-y-0">
                   {loading ? "Submitting..." : "Confirm Appointment"}
                 </div>
               </button>
@@ -653,7 +653,7 @@ export default function BookingPage() {
     <Suspense
       fallback={
         <section className="min-h-screen bg-white flex items-center justify-center">
-          <div className="text-slate-400 text-sm">Loading booking form...</div>
+          <div className="text-neutral-400 text-sm">Loading booking form...</div>
         </section>
       }
     >
