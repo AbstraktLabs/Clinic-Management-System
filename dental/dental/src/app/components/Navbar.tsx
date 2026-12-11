@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X, Sparkles } from "lucide-react";
+import { ArrowUpRight, Menu, X, Sparkles, MessageCircle } from "lucide-react";
 
 const links = [
   { label: "Home", href: "/" },
@@ -56,7 +56,7 @@ export default function Navbar() {
           <span>chitwan<span className="brand-subtitle">DENTAL HOME</span></span>
         </Link>
         <div className="nav-pill">{links.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}</div>
-        <Link href="/booking" className="pill-button nav-book">Book a visit <ArrowUpRight size={18} /></Link>
+        <div className="nav-actions"><Link href="/#contact" className="nav-contact" aria-label="Contact us"><MessageCircle size={22} /></Link><Link href="/booking" className="pill-button nav-book">Book now</Link></div>
         <button className="menu-toggle" type="button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setOpenPath(mobileOpen ? null : pathname)}>{mobileOpen ? <X /> : <Menu />}</button>
       </nav>
       {mobileOpen && <nav id="mobile-navigation" className="mobile-navigation" aria-label="Mobile navigation" onKeyDown={event => { if (event.key === "Escape") closeMenu(); }}>

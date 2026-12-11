@@ -153,21 +153,21 @@ export default function Doctors({ tenantSlug }: DoctorsProps) {
   };
 
   return (
-    <section id="dentist" className="doctors-section relative overflow-hidden bg-[#f7fafb] py-16 lg:py-32">
+    <section id="dentist" className="doctors-section relative overflow-hidden bg-[#f8f4e7] py-16 lg:py-32">
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -left-20 top-10 h-64 w-64 rounded-full border border-[#7da3b3]/10" />
-        <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full border border-[#7da3b3]/10" />
-        <ToothOutline className="absolute -left-16 bottom-0 h-64 w-64 text-[#7da3b3]/10 -rotate-12" />
-        <ToothOutline className="absolute -right-20 top-10 h-72 w-72 text-[#7da3b3]/10 rotate-12" />
-        <ToothbrushOutline className="absolute right-[8%] bottom-16 h-36 w-36 text-[#7da3b3]/10 rotate-6" />
-        <SparkleOutline className="absolute left-[16%] top-12 h-8 w-8 text-[#7da3b3]/25" />
-        <SparkleOutline className="absolute right-[22%] top-[10%] h-5 w-5 text-[#7da3b3]/20" />
+        <div className="absolute -left-20 top-10 h-64 w-64 rounded-full border border-[#5d4d40]/10" />
+        <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full border border-[#5d4d40]/10" />
+        <ToothOutline className="absolute -left-16 bottom-0 h-64 w-64 text-[#5d4d40]/10 -rotate-12" />
+        <ToothOutline className="absolute -right-20 top-10 h-72 w-72 text-[#5d4d40]/10 rotate-12" />
+        <ToothbrushOutline className="absolute right-[8%] bottom-16 h-36 w-36 text-[#5d4d40]/10 rotate-6" />
+        <SparkleOutline className="absolute left-[16%] top-12 h-8 w-8 text-[#5d4d40]/25" />
+        <SparkleOutline className="absolute right-[22%] top-[10%] h-5 w-5 text-[#5d4d40]/20" />
       </div>
 
       <div className="relative mx-auto max-w-[1600px] px-8 lg:px-14 xl:px-20">
         {/* Heading */}
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-[#476c7c]">
+          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-[#5d4d40]">
             Our Team
           </p>
           <h2 className="mt-3 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
@@ -184,7 +184,7 @@ export default function Doctors({ tenantSlug }: DoctorsProps) {
             type="button"
             onClick={() => scrollByAmount("left")}
             aria-label="Previous doctors"
-            className="absolute -left-5 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-700 shadow-lg ring-1 ring-black/5 transition-colors hover:bg-[#7da3b3] hover:text-white sm:flex"
+            className="absolute -left-5 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-700 shadow-lg ring-1 ring-black/5 transition-colors hover:bg-[#5d4d40] hover:text-white sm:flex"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -193,7 +193,7 @@ export default function Doctors({ tenantSlug }: DoctorsProps) {
             type="button"
             onClick={() => scrollByAmount("right")}
             aria-label="Next doctors"
-            className="absolute -right-5 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-700 shadow-lg ring-1 ring-black/5 transition-colors hover:bg-[#7da3b3] hover:text-white sm:flex"
+            className="absolute -right-5 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-700 shadow-lg ring-1 ring-black/5 transition-colors hover:bg-[#5d4d40] hover:text-white sm:flex"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -211,7 +211,7 @@ export default function Doctors({ tenantSlug }: DoctorsProps) {
                 className="group w-[280px] flex-shrink-0 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-black/5 transition-shadow duration-300 hover:shadow-xl sm:w-[320px] lg:w-[calc((100%-72px)/4)] flex flex-col"
               >
                 {/* Image Wrap */}
-                <div className="relative aspect-[4/3] overflow-hidden bg-[#eaf3f6]">
+                <div className="relative aspect-[4/3] overflow-hidden bg-[#f8f4e7]">
                   {doc.image ? (
                     <Image
                       src={doc.image}
@@ -221,14 +221,14 @@ export default function Doctors({ tenantSlug }: DoctorsProps) {
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#7da3b3]/20 via-[#eaf3f6] to-[#7da3b3]/10">
+                    <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#5d4d40]/20 via-[#f8f4e7] to-[#5d4d40]/10">
                       <div className="flex h-20 w-20 items-center justify-center rounded-full bg-white/80 shadow-inner">
-                        <User className="h-10 w-10 text-[#7da3b3]" />
+                        <User className="h-10 w-10 text-[#5d4d40]" />
                       </div>
                     </div>
                   )}
                   {doc.qualification && (
-                    <span className="absolute top-3 right-3 rounded-full bg-white/90 backdrop-blur-md px-2.5 py-0.5 text-[0.7rem] font-semibold text-slate-700 shadow-sm">
+                    <span className="absolute bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/90 backdrop-blur-md px-2.5 py-0.5 text-[0.7rem] font-semibold text-slate-700 shadow-sm">
                       {doc.qualification}
                     </span>
                   )}
@@ -240,7 +240,7 @@ export default function Doctors({ tenantSlug }: DoctorsProps) {
                     <h3 className="text-[1.02rem] font-semibold text-slate-900 line-clamp-1">
                       {doc.name}
                     </h3>
-                    <p className="mt-1 text-[0.82rem] font-medium text-[#7da3b3] line-clamp-1">
+                    <p className="mt-1 text-[0.82rem] font-medium text-[#5d4d40] line-clamp-1">
                       {doc.role}
                     </p>
                     {typeof doc.experience === "number" && doc.experience > 0 ? (
@@ -252,7 +252,7 @@ export default function Doctors({ tenantSlug }: DoctorsProps) {
 
                   <Link
                     href={`/booking?dentist=${encodeURIComponent(doc.name)}`}
-                    className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-[0.82rem] font-semibold text-[#7da3b3] transition-colors hover:text-[#5f8b9c]"
+                    className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-[0.82rem] font-semibold text-[#5d4d40] transition-colors hover:text-[#473a30]"
                   >
                     <span>Book Consultation</span>
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -273,7 +273,7 @@ export default function Doctors({ tenantSlug }: DoctorsProps) {
               Book Appointment
             </span>
 
-            <span className="absolute right-1 top-1 h-12 w-12 rounded-full bg-[#7da3b3] transition-all duration-500 ease-out group-hover:w-[calc(100%-8px)]" />
+            <span className="absolute right-1 top-1 h-12 w-12 rounded-full bg-[#5d4d40] transition-all duration-500 ease-out group-hover:w-[calc(100%-8px)]" />
 
             <span className="absolute right-4 z-10 flex h-5 w-5 items-center justify-center">
               <ArrowRight className="h-5 w-5 text-white" />

@@ -184,17 +184,17 @@ export default function Services({ tenantSlug }: ServicesProps) {
   return (
     <section id="services" className="services-section relative overflow-hidden bg-white py-24 lg:py-32">
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <ToothOutline className="absolute -left-16 top-10 h-64 w-64 text-[#7da3b3]/20 -rotate-12" />
-        <ToothOutline className="absolute -right-20 bottom-0 h-80 w-80 text-[#7da3b3]/15 rotate-12" />
-        <ToothbrushOutline className="absolute left-[6%] bottom-12 h-40 w-40 text-[#7da3b3]/15 -rotate-6" />
-        <SparkleOutline className="absolute right-[14%] top-8 h-10 w-10 text-[#7da3b3]/30" />
-        <SparkleOutline className="absolute left-[22%] top-[8%] h-6 w-6 text-[#7da3b3]/25" />
-        <CircleRing className="absolute right-[4%] top-[20%] h-56 w-56 text-[#7da3b3]/15" />
+        <ToothOutline className="absolute -left-16 top-10 h-64 w-64 text-[#5d4d40]/20 -rotate-12" />
+        <ToothOutline className="absolute -right-20 bottom-0 h-80 w-80 text-[#5d4d40]/15 rotate-12" />
+        <ToothbrushOutline className="absolute left-[6%] bottom-12 h-40 w-40 text-[#5d4d40]/15 -rotate-6" />
+        <SparkleOutline className="absolute right-[14%] top-8 h-10 w-10 text-[#5d4d40]/30" />
+        <SparkleOutline className="absolute left-[22%] top-[8%] h-6 w-6 text-[#5d4d40]/25" />
+        <CircleRing className="absolute right-[4%] top-[20%] h-56 w-56 text-[#5d4d40]/15" />
       </div>
 
       <div className="relative mx-auto max-w-[1600px] px-8 lg:px-14 xl:px-20">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-[#476c7c]">
+          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-[#5d4d40]">
             Services
           </p>
           <h2 className="mt-3 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
@@ -219,7 +219,7 @@ export default function Services({ tenantSlug }: ServicesProps) {
             type="button"
             onClick={() => scrollByAmount("left")}
             aria-label="Previous services"
-            className="absolute -left-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-700 shadow-lg ring-1 ring-black/5 transition-colors hover:bg-[#7da3b3] hover:text-white sm:flex lg:-left-5"
+            className="absolute -left-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-700 shadow-lg ring-1 ring-black/5 transition-colors hover:bg-[#5d4d40] hover:text-white sm:flex lg:-left-5"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -227,7 +227,7 @@ export default function Services({ tenantSlug }: ServicesProps) {
             type="button"
             onClick={() => scrollByAmount("right")}
             aria-label="Next services"
-            className="absolute -right-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-700 shadow-lg ring-1 ring-black/5 transition-colors hover:bg-[#7da3b3] hover:text-white sm:flex lg:-right-5"
+            className="absolute -right-4 top-1/2 z-10 hidden h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white text-slate-700 shadow-lg ring-1 ring-black/5 transition-colors hover:bg-[#5d4d40] hover:text-white sm:flex lg:-right-5"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
@@ -242,7 +242,7 @@ export default function Services({ tenantSlug }: ServicesProps) {
                 key={`${item.id || item.label}-${i}`}
                 href={`/booking?service=${encodeURIComponent(item.label)}`}
                 data-card
-                className="group relative aspect-[4/5] w-[220px] flex-shrink-0 overflow-hidden rounded-2xl bg-[#7da3b3] sm:w-[260px] lg:w-[300px] block"
+                className="group relative aspect-[4/5] w-[220px] flex-shrink-0 overflow-hidden rounded-2xl bg-[#5d4d40] sm:w-[260px] lg:w-[300px] block"
               >
                 <Image
                   src={item.image}
@@ -258,7 +258,7 @@ export default function Services({ tenantSlug }: ServicesProps) {
                       {item.category}
                     </span>
                   )}
-                  <p className="text-[1rem] font-semibold text-white group-hover:text-sky-200 transition-colors line-clamp-1">
+                  <p className="text-[1rem] font-semibold text-white group-hover:text-[#ffd43a] transition-colors line-clamp-1">
                     {item.label}
                   </p>
                   {item.durationMinutes ? (
@@ -284,7 +284,7 @@ export default function Services({ tenantSlug }: ServicesProps) {
             </div>
 
             {/* Hover state */}
-            <div className="absolute inset-0 inline-flex h-12 w-full translate-y-full items-center justify-center gap-2 bg-[#7da3b3] text-white transition-transform duration-300 group-hover:translate-y-0">
+            <div className="absolute inset-0 inline-flex h-12 w-full translate-y-full items-center justify-center gap-2 bg-[#5d4d40] text-white transition-transform duration-300 group-hover:translate-y-0">
               Schedule an Appointment
               <ArrowUpRight className="h-4 w-4" />
             </div>

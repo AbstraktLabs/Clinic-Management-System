@@ -25,7 +25,8 @@ export default function BeforeAfterSlider({ beforeImage, afterImage, beforeLabel
       <DentalAccents />
       <div className="site-container results-grid">
         <div className="results-copy"><span className="section-symbol" aria-hidden="true"><Sparkles size={48} strokeWidth={1} /></span><p className="eyebrow">{eyebrow}</p><h2>{heading}</h2><p>{subtext}</p><div className="comparison-hint"><ArrowLeftRight size={21} /><span>A little slide. A different smile.</span></div><p className="results-note">Every smile is different. Individual results vary.</p></div>
-        <div>
+        <div className="results-visual">
+          <span className="results-sticker" aria-hidden="true">A reason<br />to smile <Sparkles size={20} /></span>
           <div className={`comparison ${className}`}>
             <Image src={afterImage} alt={`${afterLabel} dental treatment`} fill sizes="(max-width: 800px) 90vw, 550px" className="comparison-image" />
             <div className="comparison-before" style={{ clipPath: `inset(0 ${100 - position}% 0 0)` }}><Image src={beforeImage} alt={`${beforeLabel} dental treatment`} fill sizes="(max-width: 800px) 90vw, 550px" className="comparison-image" /></div>
