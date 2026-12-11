@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Menu, X, Sparkles } from "lucide-react";
 
 const links = [
+  { label: "Home", href: "/" },
   { label: "About us", href: "/#about" },
   { label: "Treatments", href: "/#services" },
   { label: "Our dentists", href: "/#dentist" },
@@ -17,8 +18,37 @@ export default function Navbar() {
   const [openPath, setOpenPath] = useState<string | null>(null);
   const mobileOpen = openPath === pathname;
   const closeMenu = () => setOpenPath(null);
+  const [scrollState, setScrollState] = useState({ hidden: false, overHero: true });
+  const headerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    let previousY = window.scrollY;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const currentY = Math.max(0, window.scrollY);
+      const delta = currentY - previousY;
+      const headerHeight = headerRef.current?.offsetHeight ?? 104;
+      const hero = document.querySelector(".dental-hero");
+      const overHero = pathname === "/" && !!hero && hero.getBoundingClientRect().bottom > headerHeight;
+      setScrollState(previous => {
+        const hidden = currentY < headerHeight ? false : Math.abs(delta) >= 6 ? delta > 0 : previous.hidden;
+        return previous.hidden === hidden && previous.overHero === overHero ? previous : { hidden, overHero };
+      });
+      if (Math.abs(delta) >= 6 || currentY === 0) previousY = currentY;
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(update); };
+    frame = requestAnimationFrame(update);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, [pathname]);
   return (
-    <header className="site-header">
+    <header ref={headerRef} className={`site-header${pathname === "/" && scrollState.overHero && !mobileOpen ? " header-transparent" : " header-solid"}${scrollState.hidden && !mobileOpen ? " header-hidden" : ""}`}>
       {pathname === "/" && <a href="#main-content" className="skip-link">Skip to content</a>}
       <nav className="site-container nav-inner" aria-label="Main navigation">
         <Link href="/" className="brand" onClick={closeMenu} aria-label="Chitwan Dental Home — home">

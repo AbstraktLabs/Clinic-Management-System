@@ -1,3 +1,4 @@
+import DentalAccents from "./DentalAccents";
 import Link from "next/link";
 import { ArrowUpRight, HeartHandshake, Smile, Sparkles } from "lucide-react";
 
@@ -10,6 +11,7 @@ const values = [
 export default function Welcome() {
   return (
     <section id="about" className="welcome-section section-space">
+      <DentalAccents />
       <div className="site-container">
         <div className="welcome-intro">
           <div><p className="eyebrow">A FRESH TAKE ON DENTAL CARE</p><h2>You’re in<br /><em>good hands.</em></h2></div>

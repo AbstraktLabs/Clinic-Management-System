@@ -1,5 +1,6 @@
 "use client";
 
+import DentalAccents from "./DentalAccents";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -33,6 +34,7 @@ export default function BrushingHighlight() {
 
   return (
     <section className="brushing-section section-space" aria-labelledby="brushing-heading">
+      <DentalAccents />
       <div className="site-container brushing-grid">
         <div className="brushing-copy"><p className="eyebrow">A LITTLE EVERYDAY LOVE</p><h2 id="brushing-heading">Good habits.<br /><em>Happy teeth.</em></h2><p>Your smile deserves care between visits, too. Let’s make looking after it feel like second nature.</p><Link href="/#services" className="pill-button">Explore our care <ArrowUpRight size={20} /></Link><span className="brush-instruction"><Sparkles size={18} /> Move or swipe over the tooth. Make it shine.</span></div>
         <div className="brush-playground" onPointerMove={brush} onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); brush(event); }} onPointerUp={event => { if (event.pointerType !== "mouse") setCursor(null); }} onPointerCancel={() => setCursor(null)} onPointerLeave={() => setCursor(null)}>

@@ -1,3 +1,4 @@
+import DentalAccents from "./DentalAccents";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, MessageCircle } from "lucide-react";
 
@@ -6,6 +7,7 @@ const mapQuery = encodeURIComponent("Bharatpur, Chitwan, Nepal");
 export default function Contact() {
   return (
     <section id="contact" className="contact-section section-space" aria-labelledby="contact-heading">
+      <DentalAccents />
       <div className="site-container">
         <div className="contact-heading"><p className="eyebrow">LET’S GET TO KNOW EACH OTHER</p><h2 id="contact-heading">Come for the care.<br />Stay for the <em>smiles.</em></h2></div>
         <div className="contact-grid">

@@ -1,5 +1,6 @@
 "use client";
 
+import DentalAccents from "./DentalAccents";
 import Image from "next/image";
 import { useState } from "react";
 import { ArrowLeftRight, Sparkles } from "lucide-react";
@@ -21,6 +22,7 @@ export default function BeforeAfterSlider({ beforeImage, afterImage, beforeLabel
   const [position, setPosition] = useState(50);
   return (
     <section id="results" className="results-section section-space">
+      <DentalAccents />
       <div className="site-container results-grid">
         <div className="results-copy"><span className="section-symbol" aria-hidden="true"><Sparkles size={48} strokeWidth={1} /></span><p className="eyebrow">{eyebrow}</p><h2>{heading}</h2><p>{subtext}</p><div className="comparison-hint"><ArrowLeftRight size={21} /><span>A little slide. A different smile.</span></div><p className="results-note">Every smile is different. Individual results vary.</p></div>
         <div>
