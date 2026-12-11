@@ -1,23 +1,26 @@
-import DentalAccents from "./DentalAccents";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, HeartHandshake, Smile, Sparkles } from "lucide-react";
-
-const values = [
-  { icon: HeartHandshake, title: "People first. Always.", text: "A friendly face, a listening ear, and care that starts with getting to know you." },
-  { icon: Smile, title: "Your smile, your pace.", text: "From a routine check-up to a new smile, explore the options that feel right for you." },
-  { icon: Sparkles, title: "Care that looks ahead.", text: "Modern treatments and everyday guidance to help you look after your smile." },
-];
+import { site } from "@/lib/site";
 
 export default function Welcome() {
   return (
-    <section id="about" className="welcome-section section-space">
-      <DentalAccents />
-      <div className="site-container">
-        <div className="welcome-intro">
-          <div><p className="eyebrow">A FRESH TAKE ON DENTAL CARE</p><h2>You’re in<br /><em>good hands.</em></h2></div>
-          <div className="welcome-copy"><p className="large-copy">A healthier smile starts with feeling comfortable.</p><p>At Chitwan Dental Home, we bring a personal touch to modern dentistry. Whether it’s your first check-up or the next step in your treatment, we’re here to make the experience feel a little easier.</p><Link href="/booking" className="text-link">Let’s meet <ArrowUpRight size={20} /></Link></div>
+    <section id="about" className="welcome-section" aria-labelledby="welcome-heading">
+      <div className="site-container welcome-intro">
+        <h2 id="welcome-heading" className="display">
+          You&rsquo;ve found <span className="tick">it!</span> And your teeth are <span className="mark">going</span> to love you for it
+        </h2>
+        <p>A {site.city} dental clinic where you can feel at ease and supported every step of the way? Yep, you&rsquo;re in the right place.</p>
+      </div>
+      <div className="welcome-split">
+        <div className="welcome-photo">
+          <Image src="/images/hero-tooth1.png" alt="A dentist polishing a tooth model" fill sizes="(max-width: 800px) 100vw, 50vw" />
         </div>
-        <div className="care-values">{values.map(({ icon: Icon, title, text }, index) => <article key={title}><div className="value-top"><Icon size={34} strokeWidth={1.3} /><span>0{index + 1}</span></div><h3>{title}</h3><p>{text}</p></article>)}</div>
+        <div className="welcome-card">
+          <p>
+            At {site.name}, we know nobody wants to feel judged, rushed or overlooked, least of all when it comes to their oral health. We built every detail of our clinic so you get the time you deserve, care tailored to you and a team that remembers your name.
+          </p>
+          <Link href="/booking" className="btn btn-dark">Book now</Link>
+        </div>
       </div>
     </section>
   );
