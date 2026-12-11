@@ -7,12 +7,12 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { getPublicServices } from "@/lib/api";
 
 const DEFAULT_SERVICES: ServiceItem[] = [
-  { label: "Check-up and clean", description: "Pearly whites in need of a buff and polish? Healthy, fresh smiles are made here.", image: "/images/hero-tooth.png" },
-  { label: "Teeth whitening", description: "Take your teeth from dull to dazzling with our whitening treatments.", image: "/images/services/aesthetic-dentistry.png" },
-  { label: "Emergency dental", description: "Sudden toothache or a chipped tooth? Get seen and out of pain today.", image: "/images/hero-tooth1.png" },
-  { label: "Dental implants", description: "Goodbye gaps. Natural-looking, long-lasting replacements for missing teeth.", image: "/images/services/implantology.png" },
-  { label: "Teeth straightening", description: "Braces and clear aligners for a straighter smile, at a pace that suits you.", image: "/images/services/orthodontics.png" },
-  { label: "Aesthetic dentistry", description: "Veneers, bonding and smile makeovers tailored to your face.", image: "/images/services/aesthetic-dentistry.png" },
+  { label: "Check-up and clean", description: "A thorough exam, scale and polish to keep your teeth and gums healthy.", image: "/images/hero-tooth.png" },
+  { label: "Teeth whitening", description: "Safe, dentist-led whitening that lifts years of tea and coffee stains.", image: "/images/services/aesthetic-dentistry.png" },
+  { label: "Emergency dental", description: "Pain, swelling or a broken tooth? We keep slots free every day.", image: "/images/hero-tooth1.png" },
+  { label: "Dental implants", description: "Fixed, natural-looking replacements for one tooth or several.", image: "/images/services/implantology.png" },
+  { label: "Teeth straightening", description: "Metal braces and clear aligners for children and adults.", image: "/images/services/orthodontics.png" },
+  { label: "Aesthetic dentistry", description: "Veneers, bonding and smile design shaped to suit your face.", image: "/images/services/aesthetic-dentistry.png" },
 ];
 
 function getFallbackImage(name: string, category?: string | null): string {
@@ -82,7 +82,7 @@ export default function Services({ tenantSlug }: { tenantSlug?: string }) {
   return (
     <section id="services" className="services-section section-space" aria-labelledby="services-heading">
       <div className="site-container section-head">
-        <h2 id="services-heading" className="display">All the dental care you need, right when you need it</h2>
+        <h2 id="services-heading" className="display">Treatments for every stage of your smile</h2>
         <div className="arrow-group">
           <button type="button" className="arrow-btn" onClick={() => scroll(-1)} aria-label="Previous treatments"><ArrowLeft size={20} strokeWidth={1.5} /></button>
           <button type="button" className="arrow-btn" onClick={() => scroll(1)} aria-label="Next treatments"><ArrowRight size={20} strokeWidth={1.5} /></button>

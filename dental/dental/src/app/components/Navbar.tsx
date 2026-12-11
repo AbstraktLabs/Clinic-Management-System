@@ -45,7 +45,7 @@ export default function Navbar() {
   const transparent = pathname === "/" && scrollState.overHero && !mobileOpen;
 
   return (
-    <header ref={headerRef} className={`site-header${transparent ? " header-transparent" : " header-solid"}${scrollState.hidden && !mobileOpen ? " header-hidden" : ""}`}>
+    <header ref={headerRef} className={`site-header${pathname.startsWith("/booking") ? " page-booking" : ""}${transparent ? " header-transparent" : " header-solid"}${scrollState.hidden && !mobileOpen ? " header-hidden" : ""}`}>
       {pathname === "/" && <a href="#main-content" className="skip-link">Skip to content</a>}
       <nav className="site-container nav-inner" aria-label="Main navigation">
         <Link href="/" className="brand" onClick={closeMenu} aria-label={`${site.name} — home`}>

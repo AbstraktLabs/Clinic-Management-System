@@ -24,7 +24,7 @@ export default function Footer({ tenantSlug = "chitwan-dental-home" }: { tenantS
           </div>
         </div>
         <div className="footer-right">
-          <p className="footer-tagline">A friendly, judgement-free dental clinic in {site.city}, where every smile gets care made for it.</p>
+          <p className="footer-tagline">Gentle, honest dental care for families in {site.city} and across Chitwan.</p>
           <div className="footer-cols">
             <nav aria-label="Footer navigation">
               {site.navLinks.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}

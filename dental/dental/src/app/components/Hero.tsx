@@ -1,12 +1,17 @@
 import Image from "next/image";
+import Link from "next/link";
+import { site } from "@/lib/site";
 
 export default function Hero() {
   return (
     <section className="dental-hero" aria-labelledby="hero-heading">
-      <Image src="/images/before-after/after.png" alt="A healthy, confident smile" fill preload sizes="100vw" className="hero-image" />
+      <Image src="/images/hero-tooth.png" alt="A carefully crafted crown on a tooth model" fill preload sizes="100vw" className="hero-image" />
       <div className="hero-shade" />
       <div className="site-container hero-content">
-        <h1 id="hero-heading" className="display">The dentist in Bharatpur you&rsquo;ll want to tell your family about</h1>
+        <p className="hero-kicker">{site.name} · {site.city}, Chitwan</p>
+        <h1 id="hero-heading" className="display">Gentle, modern dental care for the whole family</h1>
+        <p className="hero-sub">Check-ups, whitening, braces and same-day emergency visits, all under one friendly roof.</p>
+        <Link href="/booking" className="btn btn-yellow">Book an appointment</Link>
       </div>
     </section>
   );

@@ -7,11 +7,11 @@ import { ArrowLeft, ArrowRight, Star } from "lucide-react";
 // TODO: placeholder reviews for layout only. Replace with real patient reviews
 // (with their consent, e.g. from Google Business) before the site goes live.
 const reviews = [
-  { name: "Sita R", text: "From the moment you walk in, the front desk makes you feel at home. When it was time to sit in the chair, the team took the edge off my nerves and kept me comfortable. I walked out with a healthy, beaming smile!" },
-  { name: "Ramesh K", text: "I was in agony and they went out of their way to fit me in the same morning. Friendly, calm and quick. Within the hour I was finally out of pain. Five stars, no complaints." },
-  { name: "Anjali T", text: "A safe, friendly and supportive clinic where every question is answered with patience. It changed how I feel about visiting the dentist." },
-  { name: "Bikram G", text: "They explained my treatment plan and the cost up front, with no pressure. No surprises on the bill, and the result looks great." },
-  { name: "Maya S", text: "My kids actually look forward to their check-ups now. The team is gentle, fun and patient with every little question." },
+  { name: "Sita R", text: "I used to dread check-ups. The team talked me through everything before they started and I barely noticed the cleaning. I actually booked my next visit on the way out." },
+  { name: "Ramesh K", text: "Cracked a tooth on a Saturday morning. They squeezed me in before lunch and fixed it the same day. Quick, calm and very kind." },
+  { name: "Anjali T", text: "Clean clinic, modern equipment and a dentist who actually listens. Every question I had was answered properly." },
+  { name: "Bikram G", text: "Got the full cost in writing before my braces started. No pressure, no hidden extras, and the result is exactly what they showed me." },
+  { name: "Maya S", text: "Both my children see the team here. They are patient with little ones and make the visit feel like fun, not a chore." },
 ];
 
 export default function Testimonials() {
@@ -29,7 +29,7 @@ export default function Testimonials() {
     <section className="reviews-section section-space" aria-labelledby="reviews-heading">
       <div className="site-container">
         <h2 id="reviews-heading" className="display center">
-          Caring, gentle, fast fixes for sore smiles <span className="soft">(a few of our patients&rsquo; favourite things)</span>
+          What our patients <span className="mark">tell us</span>
         </h2>
       </div>
       <div ref={trackRef} className="reviews-track" tabIndex={0} aria-label="Patient reviews">

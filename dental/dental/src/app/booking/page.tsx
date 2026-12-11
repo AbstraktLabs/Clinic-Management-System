@@ -361,12 +361,12 @@ function BookingForm() {
   return (
     <section className="relative min-h-screen overflow-hidden bg-gradient-to-b from-[#f8f4e7] via-white to-white">
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <ToothOutline className="absolute -left-16 top-24 h-64 w-64 text-[#ffd43a]/60 -rotate-12" />
-        <ToothOutline className="absolute -right-20 top-[28rem] h-80 w-80 text-[#ffd43a]/50 rotate-12" />
-        <ToothbrushOutline className="absolute left-[8%] bottom-16 h-40 w-40 text-[#ffd43a]/50 -rotate-6" />
+        <ToothOutline className="absolute -left-16 top-24 h-64 w-64 text-[#5d4d40]/10 -rotate-12" />
+        <ToothOutline className="absolute -right-20 top-[28rem] h-80 w-80 text-[#92a7cc]/30 rotate-12" />
+        <ToothbrushOutline className="absolute left-[8%] bottom-16 h-40 w-40 text-[#92a7cc]/30 -rotate-6" />
         <SparkleOutline className="absolute right-[12%] top-16 h-10 w-10 text-[#5d4d40]/70" />
         <SparkleOutline className="absolute left-[20%] top-[42%] h-6 w-6 text-[#5d4d40]/60" />
-        <CircleRing className="absolute right-[6%] bottom-[8%] h-56 w-56 text-[#ffd43a]/40" />
+        <CircleRing className="absolute right-[6%] bottom-[8%] h-56 w-56 text-[#5d4d40]/10" />
       </div>
 
       <div className="relative mx-auto max-w-3xl px-6 pb-24 pt-32 lg:px-8 lg:pt-40">

@@ -86,11 +86,13 @@ a, button, input { -webkit-tap-highlight-color: transparent; touch-action: manip
 .mobile-navigation a { display: flex; justify-content: space-between; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
 
 /* Hero */
-.dental-hero { position: relative; min-height: max(720px, 100svh); display: flex; align-items: flex-end; overflow: hidden; isolation: isolate; border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: var(--tan); }
-.hero-image { object-fit: cover; object-position: center 40%; filter: sepia(.35) saturate(.85) brightness(.95); z-index: -2; }
-.hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(0deg, rgba(92,68,50,.62), rgba(92,68,50,.12) 60%, rgba(92,68,50,.28)); }
-.hero-content { padding-block: 160px 96px; }
-.hero-content h1 { color: var(--white); font-size: clamp(48px, 7.4vw, 104px); line-height: 1; max-width: 1180px; }
+.dental-hero { position: relative; min-height: max(680px, 92svh); display: flex; align-items: center; overflow: hidden; isolation: isolate; border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: var(--tan); }
+.hero-image { object-fit: cover; object-position: 65% center; filter: sepia(.65) saturate(.65); z-index: -2; }
+.hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(70,51,37,.82), rgba(70,51,37,.46) 48%, rgba(70,51,37,.08) 90%); }
+.hero-content { padding-block: 150px 80px; color: var(--white); }
+.hero-content h1 { color: var(--white); font-size: clamp(36px, 4.2vw, 58px); line-height: 1.08; max-width: 620px; }
+.hero-kicker { font-size: 13px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 20px; opacity: .9; }
+.hero-sub { font-size: 18px; line-height: 1.45; max-width: 460px; margin: 20px 0 32px; opacity: .92; }
 
 /* Welcome */
 .welcome-section { padding-top: 112px; }
@@ -283,7 +285,10 @@ a, button, input { -webkit-tap-highlight-color: transparent; touch-action: manip
   .logo-mark { width: 60px; height: 27px; }
   .btn { padding-inline: 36px; }
   .dental-hero { min-height: max(620px, 92svh); border-radius: 0 0 28px 28px; }
-  .hero-content { padding-bottom: 64px; }
+  .hero-content { padding-block: 130px 56px; }
+  .hero-image { object-position: 72% center; }
+  .hero-shade { background: linear-gradient(90deg, rgba(70,51,37,.88), rgba(70,51,37,.6) 70%, rgba(70,51,37,.3)); }
+  .dental-hero { align-items: flex-end; }
   .welcome-section { padding-top: 80px; }
   .welcome-intro, .emergency-grid, .results-grid, .brushing-grid, .faq-grid, .footer-grid { grid-template-columns: 1fr; gap: 40px; }
   .welcome-intro { margin-bottom: 56px; }
@@ -328,7 +333,8 @@ a, button, input { -webkit-tap-highlight-color: transparent; touch-action: manip
 @media (max-width: 480px) {
   .nav-book { padding-inline: 16px; font-size: 14px; }
   .display { font-size: clamp(34px, 9.4vw, 44px); }
-  .hero-content h1 { font-size: clamp(42px, 12vw, 56px); }
+  .hero-content h1 { font-size: clamp(32px, 9vw, 40px); }
+  .hero-sub { font-size: 16px; }
   .welcome-card p { font-size: 19px; }
   .slider-footer .btn { padding-inline: 28px; }
   .arrow-btn { width: 48px; height: 48px; }
@@ -337,3 +343,8 @@ a, button, input { -webkit-tap-highlight-color: transparent; touch-action: manip
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* Booking page: neutral header button, no yellow accents. */
+.page-booking .nav-book { background: var(--ink); color: var(--cream); }
+.page-booking .nav-book:hover { background: var(--ink-dark); }
+.page-booking .nav-pill a:hover, .page-booking .nav-contact:hover { background: var(--cream); }

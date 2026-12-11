@@ -6,7 +6,7 @@ export default function Contact() {
   return (
     <section id="contact" className="contact-section" aria-labelledby="contact-heading">
       <div className="site-container contact-row">
-        <h2 id="contact-heading" className="display">Come on in</h2>
+        <h2 id="contact-heading" className="display">Visit us in {site.city}</h2>
         <address>
           {site.addressLines.map(line => <span key={line}>{line}</span>)}
           <a className="inline-link" href={`https://www.google.com/maps/search/?api=1&query=${mapQuery}`} target="_blank" rel="noopener noreferrer">Get directions</a>

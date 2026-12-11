@@ -78,7 +78,7 @@ export default function Doctors({ tenantSlug }: { tenantSlug?: string }) {
   return (
     <section id="dentist" className="doctors-section section-space" aria-labelledby="doctors-heading">
       <div className="site-container section-head">
-        <h2 id="doctors-heading" className="display">The friendly faces behind <span className="mark">your smile</span></h2>
+        <h2 id="doctors-heading" className="display">Meet the team looking after <span className="mark">your smile</span></h2>
         <div className="arrow-group">
           <button type="button" className="arrow-btn" onClick={() => scroll(-1)} aria-label="Previous dentists"><ArrowLeft size={20} strokeWidth={1.5} /></button>
           <button type="button" className="arrow-btn" onClick={() => scroll(1)} aria-label="Next dentists"><ArrowRight size={20} strokeWidth={1.5} /></button>
