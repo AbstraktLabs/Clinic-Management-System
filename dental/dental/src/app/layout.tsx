@@ -3,6 +3,7 @@ import { Geist, Gloock } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import Motion from "./components/Motion";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,6 +31,7 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${geistSans.variable} ${display.variable} antialiased`} suppressHydrationWarning={true}>
         <Navbar /> {children} <Footer />
+        <Motion />
       </body>
     </html>
   );
