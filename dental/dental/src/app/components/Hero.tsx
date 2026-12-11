@@ -5,7 +5,9 @@ import { site } from "@/lib/site";
 export default function Hero() {
   return (
     <section className="dental-hero" aria-labelledby="hero-heading">
-      <Image src="/images/hero-tooth.png" alt="A carefully crafted crown on a tooth model" fill preload sizes="100vw" className="hero-image" />
+      <div className="hero-media">
+        <Image src="/images/before-after/after.png" alt="A bright, healthy smile" fill preload sizes="(max-width: 800px) 100vw, 62vw" className="hero-image" />
+      </div>
       <div className="hero-shade" />
       <div className="site-container hero-content">
         <p className="hero-kicker">{site.name} · {site.city}, Chitwan</p>
