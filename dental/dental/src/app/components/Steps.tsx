@@ -6,21 +6,21 @@ export default function Steps() {
     <section className="steps-section section-space" aria-labelledby="steps-heading">
       <div className="site-container">
         <div className="section-head">
-          <h2 id="steps-heading" className="display">Putting a <span className="mark">healthy smile</span> on your face in 3 easy steps</h2>
+          <h2 id="steps-heading" className="display">Your visit in <span className="mark">three simple</span> steps</h2>
           <Link href="/booking" className="btn btn-dark">Book now</Link>
         </div>
         <ol className="steps-grid">
           <li>
             <strong>Step 1</strong>
-            <p><Link href="/booking" className="inline-link">Book your appointment online</Link> in a flash. Or if it&rsquo;s an emergency, call us on {site.phoneDisplay} and we&rsquo;ll do everything we can to see you today.</p>
+            <p><Link href="/booking" className="inline-link">Pick a time online</Link> in under a minute. In pain? Call {site.phoneDisplay} and we&rsquo;ll fit you in today.</p>
           </li>
           <li>
             <strong>Step 2</strong>
-            <p>Come on in and be welcomed by our friendly team of familiar faces, who make sure your visit is calm, comfy and uncomplicated.</p>
+            <p>Meet your dentist, get a full check and see your teeth on screen. We explain what we find before anything else happens.</p>
           </li>
           <li>
             <strong>Step 3</strong>
-            <p>Need more treatment? No rush! Look through your treatment plan in your own time and ask us all the questions you need.</p>
+            <p>Take home a written plan with costs in NPR. Decide in your own time and book the next step when you are ready.</p>
           </li>
         </ol>
       </div>

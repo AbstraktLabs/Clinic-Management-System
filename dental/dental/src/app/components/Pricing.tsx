@@ -7,9 +7,9 @@ export default function Pricing() {
   return (
     <section className="pricing-section" aria-labelledby="pricing-heading">
       <div className="pricing-arch">
-        <h2 id="pricing-heading" className="display center">Say goodbye to <span className="tick">surprise</span> costs</h2>
+        <h2 id="pricing-heading" className="display center">Clear prices, <span className="tick">no</span> surprises</h2>
         <p>
-          We&rsquo;re always up for a laugh with our patients, but we know dental fees are no joke. Hidden charges and surprise bills? Not on our watch. Our transparent pricing means you know exactly what your treatment costs, in NPR, before we begin any work.
+          You should know what you are paying for before treatment starts. We give every patient a written estimate in NPR, talk through cheaper options where they exist, and never add charges you did not agree to.
         </p>
         <ul className="pricing-points">
           {points.map(point => (

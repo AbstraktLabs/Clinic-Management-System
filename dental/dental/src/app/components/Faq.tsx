@@ -37,7 +37,7 @@ export default function Faq() {
   return (
     <section id="faq" className="faq-section section-space" aria-labelledby="faq-heading">
       <div className="site-container faq-grid">
-        <h2 id="faq-heading" className="display">Questions?<br />Tick a few off your list here</h2>
+        <h2 id="faq-heading" className="display">Questions?<br />We&rsquo;ve got answers</h2>
         <div className="faq-list">
           {faqs.map((item, i) => {
             const isOpen = open === i;

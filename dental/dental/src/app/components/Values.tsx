@@ -1,7 +1,7 @@
 const values = [
   {
-    title: "Safe space\nfor all",
-    text: "A judgement-free clinic where you will always feel right at home",
+    title: "Comfort\ncomes first",
+    text: "Nervous about the dentist? We go at your pace and explain every step",
     icon: (
       <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M40 66S12 50 12 30c0-9 7-16 15-16 6 0 10 3 13 8 3-5 7-8 13-8 8 0 15 7 15 16 0 20-28 36-28 36Z" />
@@ -10,8 +10,8 @@ const values = [
     ),
   },
   {
-    title: "Same-day emergency\nappointments",
-    text: "We find the right fix today so you can sleep easy tonight",
+    title: "Help when\nit hurts",
+    text: "Same-day emergency slots so toothache never has to wait",
     icon: (
       <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M44 12 26 42h14l-6 26 20-32H40l4-24Z" />
@@ -20,8 +20,8 @@ const values = [
     ),
   },
   {
-    title: "There’s an amazing\nperson behind that smile",
-    text: "And we love getting to know all about them (p.s. that’s you!)",
+    title: "Care for the\nwhole family",
+    text: "From first baby teeth to dentures, every age is welcome here",
     icon: (
       <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="m40 28 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1 5-11Z" />
@@ -36,7 +36,7 @@ export default function Values() {
     <section className="values-section section-space" aria-labelledby="values-heading">
       <div className="site-container">
         <h2 id="values-heading" className="display center">
-          Get treated like a <span className="tick">person,</span><br />not just a patient
+          Care that starts with <span className="tick">listening</span>
         </h2>
         <div className="values-grid">
           {values.map(value => (
