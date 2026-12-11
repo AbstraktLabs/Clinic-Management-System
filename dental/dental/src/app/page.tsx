@@ -8,8 +8,7 @@ import Emergency from "./components/Emergency";
 import Testimonials from "./components/Testimonials";
 import Services from "./components/Services";
 import BeforeAfterSlider from "./components/BeforeAfterSlider";
-import Steps from "./components/Steps";
-import Pricing from "./components/Pricing";
+import Comfort from "./components/Comfort";
 import Doctors from "./components/Doctors";
 import BrushingHighlight from "./components/BrushingHighlight";
 import ClosingCta from "./components/ClosingCta";
@@ -61,8 +60,7 @@ export default function Home() {
         beforeLabel="Before"
         afterLabel="After"
       />
-      <Steps />
-      <Pricing />
+      <Comfort />
       <Doctors tenantSlug={ORG_SLUG} />
       <BrushingHighlight />
       <ClosingCta />

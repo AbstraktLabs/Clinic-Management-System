@@ -11,7 +11,7 @@ export default function Hero() {
         <p className="hero-kicker">{site.name} · {site.city}, Chitwan</p>
         <h1 id="hero-heading" className="display">Gentle, modern dental care for the whole family</h1>
         <p className="hero-sub">Check-ups, whitening, braces and same-day emergency visits, all under one friendly roof.</p>
-        <Link href="/booking" className="btn btn-yellow">Book an appointment</Link>
+        <Link href="/booking" className="btn btn-accent">Book an appointment</Link>
       </div>
     </section>
   );
