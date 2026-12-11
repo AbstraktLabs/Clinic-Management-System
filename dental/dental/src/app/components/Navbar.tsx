@@ -3,15 +3,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, X, Sparkles, MessageCircle } from "lucide-react";
-
-const links = [
-  { label: "Home", href: "/" },
-  { label: "About us", href: "/#about" },
-  { label: "Treatments", href: "/#services" },
-  { label: "Our dentists", href: "/#dentist" },
-  { label: "Contact", href: "/#contact" },
-];
+import { ArrowUpRight, Menu, Phone, X } from "lucide-react";
+import { site } from "@/lib/site";
+import Logo from "./Logo";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -47,22 +41,30 @@ export default function Navbar() {
       window.removeEventListener("resize", onScroll);
     };
   }, [pathname]);
+
+  const transparent = pathname === "/" && scrollState.overHero && !mobileOpen;
+
   return (
-    <header ref={headerRef} className={`site-header${pathname === "/" && scrollState.overHero && !mobileOpen ? " header-transparent" : " header-solid"}${scrollState.hidden && !mobileOpen ? " header-hidden" : ""}`}>
+    <header ref={headerRef} className={`site-header${transparent ? " header-transparent" : " header-solid"}${scrollState.hidden && !mobileOpen ? " header-hidden" : ""}`}>
       {pathname === "/" && <a href="#main-content" className="skip-link">Skip to content</a>}
       <nav className="site-container nav-inner" aria-label="Main navigation">
-        <Link href="/" className="brand" onClick={closeMenu} aria-label="Chitwan Dental Home — home">
-          <Sparkles size={32} strokeWidth={1.4} aria-hidden="true" />
-          <span>chitwan<span className="brand-subtitle">DENTAL HOME</span></span>
+        <Link href="/" className="brand" onClick={closeMenu} aria-label={`${site.name} — home`}>
+          <Logo />
         </Link>
-        <div className="nav-pill">{links.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}</div>
-        <div className="nav-actions"><Link href="/#contact" className="nav-contact" aria-label="Contact us"><MessageCircle size={22} /></Link><Link href="/booking" className="pill-button nav-book">Book now</Link></div>
+        <div className="nav-pill">{site.navLinks.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}</div>
+        <div className="nav-actions">
+          <a href={site.phoneHref} className="nav-contact" aria-label={`Call us on ${site.phoneDisplay}`}><Phone size={20} fill="currentColor" strokeWidth={0} /></a>
+          <Link href="/booking" className="btn btn-yellow nav-book">Book now</Link>
+        </div>
         <button className="menu-toggle" type="button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setOpenPath(mobileOpen ? null : pathname)}>{mobileOpen ? <X /> : <Menu />}</button>
       </nav>
-      {mobileOpen && <nav id="mobile-navigation" className="mobile-navigation" aria-label="Mobile navigation" onKeyDown={event => { if (event.key === "Escape") closeMenu(); }}>
-        {links.map(link => <Link key={link.href} href={link.href} onClick={closeMenu}>{link.label}<ArrowUpRight size={18} /></Link>)}
-        <Link href="/booking" onClick={closeMenu}>Book a visit<ArrowUpRight size={18} /></Link>
-      </nav>}
+      {mobileOpen && (
+        <nav id="mobile-navigation" className="mobile-navigation" aria-label="Mobile navigation" onKeyDown={event => { if (event.key === "Escape") closeMenu(); }}>
+          {site.navLinks.map(link => <Link key={link.href} href={link.href} onClick={closeMenu}>{link.label}<ArrowUpRight size={18} /></Link>)}
+          <a href={site.phoneHref} onClick={closeMenu}>Call {site.phoneDisplay}<Phone size={18} /></a>
+          <Link href="/booking" onClick={closeMenu}>Book a visit<ArrowUpRight size={18} /></Link>
+        </nav>
+      )}
     </header>
   );
 }

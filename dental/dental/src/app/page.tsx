@@ -2,16 +2,22 @@
 
 import { useEffect } from "react";
 import Hero from "./components/Hero";
+import Welcome from "./components/Welcome";
+import Values from "./components/Values";
+import Emergency from "./components/Emergency";
+import Testimonials from "./components/Testimonials";
 import Services from "./components/Services";
 import BeforeAfterSlider from "./components/BeforeAfterSlider";
-import BrushingHighlight from "./components/BrushingHighlight";
+import Steps from "./components/Steps";
+import Pricing from "./components/Pricing";
 import Doctors from "./components/Doctors";
-import Welcome from "./components/Welcome";
+import BrushingHighlight from "./components/BrushingHighlight";
+import ClosingCta from "./components/ClosingCta";
+import Faq from "./components/Faq";
 import Contact from "./components/Contact";
 import { getOrganizationBySlug } from "@/lib/api";
 
-const ORG_SLUG = process.env.NEXT_PUBLIC_TENANT_SLUG
-console.log(ORG_SLUG)
+const ORG_SLUG = process.env.NEXT_PUBLIC_TENANT_SLUG;
 
 export default function Home() {
   useEffect(() => {
@@ -20,10 +26,9 @@ export default function Home() {
       try {
         existing = localStorage.getItem("orgname");
       } catch {
-    
+        // Storage can be unavailable (private mode); the name is optional.
       }
       if (existing) return;
-      console.log(ORG_SLUG)
 
       if (!ORG_SLUG) {
         console.error("No organization slug configured for this deployment.");
@@ -43,23 +48,26 @@ export default function Home() {
   }, []);
 
   return (
-    <>
-      <main id="main-content" className="dental-home relative overflow-hidden">
-        <Hero />
-        <Welcome />
-        <Services tenantSlug={ORG_SLUG} />
-
-        <BeforeAfterSlider
-          beforeImage="/images/before-after/before.png"
-          afterImage="/images/before-after/after.png"
-          beforeLabel="Before"
-          afterLabel="After"
-        />
-
-        <Doctors tenantSlug={ORG_SLUG} />
-        <BrushingHighlight />
-        <Contact />
-      </main>
-    </>
+    <main id="main-content" className="dental-home">
+      <Hero />
+      <Welcome />
+      <Values />
+      <Emergency />
+      <Testimonials />
+      <Services tenantSlug={ORG_SLUG} />
+      <BeforeAfterSlider
+        beforeImage="/images/before-after/before.png"
+        afterImage="/images/before-after/after.png"
+        beforeLabel="Before"
+        afterLabel="After"
+      />
+      <Steps />
+      <Pricing />
+      <Doctors tenantSlug={ORG_SLUG} />
+      <BrushingHighlight />
+      <ClosingCta />
+      <Faq />
+      <Contact />
+    </main>
   );
 }
