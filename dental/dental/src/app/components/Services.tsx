@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState, useMemo } from "react";
+import { useEffect, useRef, useState, useMemo, useCallback } from "react";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { getPublicServices } from "@/lib/api";
 
@@ -59,6 +59,15 @@ export interface ServiceItem {
   image: string;
 }
 
+interface PublicTreatment {
+  id: string;
+  name: string;
+  category?: string | null;
+  durationMinutes?: number | null;
+  priceCents?: number | null;
+  imageUrl?: string | null;
+}
+
 interface ServicesProps {
   tenantSlug?: string;
 }
@@ -81,7 +90,7 @@ export default function Services({ tenantSlug }: ServicesProps) {
         const res = await getPublicServices({ tenantSlug: activeTenantSlug });
         const items = res?.data?.data?.treatments;
         if (isMounted && Array.isArray(items) && items.length > 0) {
-          const mapped: ServiceItem[] = items.map((t: any) => ({
+          const mapped: ServiceItem[] = items.map((t: PublicTreatment) => ({
             id: t.id,
             label: t.name,
             category: t.category,
@@ -109,18 +118,19 @@ export default function Services({ tenantSlug }: ServicesProps) {
 
   const setCount = services.length;
 
-  const getSetWidth = (el: HTMLDivElement) => {
+  const getSetWidth = useCallback((el: HTMLDivElement) => {
     const card = el.querySelector<HTMLElement>("[data-card]");
     if (!card) return 0;
     const gap = parseFloat(getComputedStyle(el).columnGap || "20");
     return setCount * (card.offsetWidth + gap);
-  };
+  }, [setCount]);
 
   useEffect(() => {
     const el = scrollerRef.current;
     if (!el || loopServices.length === 0) return;
 
     el.scrollLeft = getSetWidth(el);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let animationFrameId: number;
 
@@ -133,7 +143,7 @@ export default function Services({ tenantSlug }: ServicesProps) {
 
     animationFrameId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(animationFrameId);
-  }, [loopServices, setCount]);
+  }, [loopServices, getSetWidth]);
 
   const handleScroll = () => {
     const el = scrollerRef.current;
@@ -172,7 +182,7 @@ export default function Services({ tenantSlug }: ServicesProps) {
   };
 
   return (
-    <section id="services" className="relative overflow-hidden bg-white py-24 lg:py-32">
+    <section id="services" className="services-section relative overflow-hidden bg-white py-24 lg:py-32">
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <ToothOutline className="absolute -left-16 top-10 h-64 w-64 text-[#7da3b3]/20 -rotate-12" />
         <ToothOutline className="absolute -right-20 bottom-0 h-80 w-80 text-[#7da3b3]/15 rotate-12" />
@@ -184,7 +194,7 @@ export default function Services({ tenantSlug }: ServicesProps) {
 
       <div className="relative mx-auto max-w-[1600px] px-8 lg:px-14 xl:px-20">
         <div className="mx-auto flex max-w-2xl flex-col items-center text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-sky-300">
+          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-[#476c7c]">
             Services
           </p>
           <h2 className="mt-3 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
@@ -200,6 +210,8 @@ export default function Services({ tenantSlug }: ServicesProps) {
           className="relative mt-16"
           onMouseEnter={() => { isInteractingRef.current = true; }}
           onMouseLeave={() => { isInteractingRef.current = false; }}
+          onFocusCapture={() => { isInteractingRef.current = true; }}
+          onBlurCapture={() => { isInteractingRef.current = false; }}
           onTouchStart={() => { isInteractingRef.current = true; }}
           onTouchEnd={() => { isInteractingRef.current = false; }}
         >

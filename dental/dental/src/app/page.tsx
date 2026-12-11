@@ -6,6 +6,8 @@ import Services from "./components/Services";
 import BeforeAfterSlider from "./components/BeforeAfterSlider";
 import BrushingHighlight from "./components/BrushingHighlight";
 import Doctors from "./components/Doctors";
+import Welcome from "./components/Welcome";
+import Contact from "./components/Contact";
 import { getOrganizationBySlug } from "@/lib/api";
 
 const ORG_SLUG = process.env.NEXT_PUBLIC_TENANT_SLUG
@@ -42,8 +44,9 @@ export default function Home() {
 
   return (
     <>
-      <main className="relative overflow-hidden">
+      <main id="main-content" className="dental-home relative overflow-hidden">
         <Hero />
+        <Welcome />
         <Services tenantSlug={ORG_SLUG} />
 
         <BeforeAfterSlider
@@ -55,6 +58,7 @@ export default function Home() {
 
         <Doctors tenantSlug={ORG_SLUG} />
         <BrushingHighlight />
+        <Contact />
       </main>
     </>
   );

@@ -59,6 +59,18 @@ export interface DoctorItem {
   experience?: number | null;
 }
 
+interface PublicDoctor {
+  id: string;
+  name: string;
+  specialization?: string | null;
+  imageUrl?: string | null;
+  photoUrl?: string | null;
+  qualification?: string | null;
+  yearsOfExperience?: number | null;
+  experience?: number | null;
+  email?: string | null;
+}
+
 interface DoctorsProps {
   tenantSlug?: string;
 }
@@ -79,7 +91,7 @@ export default function Doctors({ tenantSlug }: DoctorsProps) {
         const res = await getPublicDoctors({ tenantSlug: activeTenantSlug });
         const items = res?.data?.data?.doctors;
         if (isMounted && Array.isArray(items) && items.length > 0) {
-          const mapped: DoctorItem[] = items.map((d: any) => ({
+          const mapped: DoctorItem[] = items.map((d: PublicDoctor) => ({
             id: d.id,
             name: d.name,
             role: formatSpecialization(d.specialization),
@@ -141,7 +153,7 @@ export default function Doctors({ tenantSlug }: DoctorsProps) {
   };
 
   return (
-    <section id="dentist" className="relative overflow-hidden bg-[#f7fafb] py-16 lg:py-32">
+    <section id="dentist" className="doctors-section relative overflow-hidden bg-[#f7fafb] py-16 lg:py-32">
       <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -left-20 top-10 h-64 w-64 rounded-full border border-[#7da3b3]/10" />
         <div className="absolute -right-24 bottom-0 h-80 w-80 rounded-full border border-[#7da3b3]/10" />
@@ -155,7 +167,7 @@ export default function Doctors({ tenantSlug }: DoctorsProps) {
       <div className="relative mx-auto max-w-[1600px] px-8 lg:px-14 xl:px-20">
         {/* Heading */}
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-sky-300">
+          <p className="text-sm font-semibold uppercase tracking-[0.15em] text-[#476c7c]">
             Our Team
           </p>
           <h2 className="mt-3 text-4xl font-semibold tracking-tight text-slate-900 sm:text-5xl">
@@ -163,7 +175,7 @@ export default function Doctors({ tenantSlug }: DoctorsProps) {
           </h2>
           <p className="mt-5 text-[1.05rem] leading-relaxed text-slate-500">
             Experienced, board-certified specialists dedicated to giving you
-            a smile you're proud of.
+            a smile you’re proud of.
           </p>
         </div>
 

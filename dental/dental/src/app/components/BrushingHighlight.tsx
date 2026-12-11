@@ -2,153 +2,44 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRef, useState, useCallback } from "react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 
-interface Sparkle {
-  id: number;
-  x: number;
-  y: number;
-  size: number;
-  rotation: number;
-}
+interface Sparkle { id: number; x: number; y: number; }
 
-let sparkleId = 0;
-
-interface BrushingHighlightProps {
-  tenantSlug?: string;
-}
-
-export default function BrushingHighlight({ tenantSlug }: BrushingHighlightProps) {
-  const [sparkleList, setSparkleList] = useState<Sparkle[]>([]);
-  // Track cursor position inside the tooth container
-  const [cursorPos, setCursorPos] = useState<{ x: number; y: number } | null>(null);
-
-  const containerRef = useRef<HTMLDivElement>(null);
-  const lastSpawnRef = useRef(0);
-
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = containerRef.current?.getBoundingClientRect();
-    if (!rect) return;
-
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    // Update custom cursor coordinates
-    setCursorPos({ x, y });
-
-    // Handle sparkle generation
-    const now = Date.now();
-    if (now - lastSpawnRef.current < 60) return;
-    lastSpawnRef.current = now;
-
-    const newSparkle: Sparkle = {
-      id: sparkleId++,
-      x,
-      y,
-      size: 10 + Math.random() * 10,
-      rotation: Math.random() * 360,
-    };
-
-    setSparkleList((prev) => [...prev, newSparkle]);
-
-    setTimeout(() => {
-      setSparkleList((prev) => prev.filter((s) => s.id !== newSparkle.id));
-    }, 700);
+export default function BrushingHighlight() {
+  const [sparkles, setSparkles] = useState<Sparkle[]>([]);
+  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
+  const timers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+  const lastSpawn = useRef(0);
+  const nextId = useRef(0);
+  useEffect(() => {
+    const pending = timers.current;
+    return () => pending.forEach(clearTimeout);
   }, []);
 
-  const handleMouseLeave = () => {
-    setCursorPos(null); // Hide custom toothbrush when hovering out
-  };
+  function brush(event: React.PointerEvent<HTMLDivElement>) {
+    if (event.pointerType === "touch" && event.buttons === 0) return;
+    const rect = event.currentTarget.getBoundingClientRect();
+    const point = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    setCursor(point);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || Date.now() - lastSpawn.current < 70) return;
+    lastSpawn.current = Date.now();
+    const sparkle = { ...point, id: nextId.current++ };
+    setSparkles(previous => [...previous, sparkle]);
+    const timer = setTimeout(() => { setSparkles(previous => previous.filter(item => item.id !== sparkle.id)); timers.current.delete(timer); }, 650);
+    timers.current.add(timer);
+  }
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-[#eaf3f6] via-[#dcebf0] to-[#c9e0e8] py-12 lg:py-16">
-      {/* Decorative accents */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-        <Sparkles className="absolute left-[8%] top-20 h-6 w-6 text-[#7da3b3]/40" strokeWidth={1.5} />
-        <Sparkles className="absolute right-[38%] bottom-24 h-4 w-4 text-[#7da3b3]/30" strokeWidth={1.5} />
-        <div className="absolute -right-16 top-1/4 h-72 w-72 rounded-full border border-[#7da3b3]/15" />
-      </div>
-
-      <div className="relative mx-auto flex max-w-[1600px] flex-col items-center px-8 lg:flex-row lg:justify-center lg:px-14 xl:px-20">
-        {/* Left — text */}
-        <div className="w-full max-w-xl lg:w-auto lg:flex-shrink-0">
-          <p className="text-[0.8rem] font-semibold uppercase tracking-[0.15em] text-sky-300">
-            Daily Care
-          </p>
-
-          <h2 className="mt-4 text-4xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-5xl lg:text-[3.2rem] lg:leading-[1.15]">
-            Small habits,{" "}
-            <span className="text-sky-300">built the right way</span>
-          </h2>
-
-          <p className="mt-6 max-w-md text-[1.05rem] leading-relaxed text-slate-600">
-            A few minutes of proper care each day is often the difference
-            between a checkup and a filling. We'll show you exactly how!
-          </p>
-
-          <Link
-            href="/services"
-            className="group mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-[#7da3b3] px-6 text-[0.95rem] font-medium text-white shadow-md shadow-[#7da3b3]/30 transition-all hover:-translate-y-0.5 hover:bg-[#6a8f9f] hover:shadow-lg"
-          >
-            Learn our approach
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
-
-        {/* Right — image container */}
-        <div
-          ref={containerRef}
-          onMouseMove={handleMouseMove}
-          onMouseLeave={handleMouseLeave}
-          className="relative mt-12 aspect-[4/5] w-full max-w-md flex-shrink-0 cursor-none lg:mt-0 lg:w-[380px] xl:w-[440px]"
-        >
-          <Image
-            src="/images/large-tooth.png"
-            alt="Illustration of a healthy tooth"
-            fill
-            sizes="(max-width: 1024px) 100vw, 440px"
-            className="object-contain drop-shadow-2xl"
-            priority
-          />
-
-          {/* Custom floating toothbrush cursor */}
-          {cursorPos && (
-            <div
-              className="pointer-events-none absolute z-50 -translate-x-1/2 -translate-y-1/2"
-              style={{
-                left: cursorPos.x,
-                top: cursorPos.y,
-              }}
-            >
-              <img
-                src="/images/cursor.png"
-                alt="Toothbrush Cursor"
-                className="h-11 w-11 object-contain" 
-              />
-            </div>
-          )}
-
-          {sparkleList.map((s) => (
-            <span
-              key={s.id}
-              className="pointer-events-none absolute animate-sparkle-pop"
-              style={{
-                left: s.x,
-                top: s.y,
-                width: s.size,
-                height: s.size,
-                transform: `translate(-50%, -50%) rotate(${s.rotation}deg)`,
-              }}
-            >
-              <svg viewBox="0 0 32 32" fill="none" className="h-full w-full">
-                <path
-                  d="M16 2c0 6.5 4.8 12.8 14 14-9.2 1.2-14 7.5-14 14 0-6.5-4.8-12.8-14-14 9.2-1.2 14-7.5 14-14Z"
-                  fill="#7da3b3"
-                />
-              </svg>
-            </span>
-          ))}
+    <section className="brushing-section section-space" aria-labelledby="brushing-heading">
+      <div className="site-container brushing-grid">
+        <div className="brushing-copy"><p className="eyebrow">A LITTLE EVERYDAY LOVE</p><h2 id="brushing-heading">Good habits.<br /><em>Happy teeth.</em></h2><p>Your smile deserves care between visits, too. Let’s make looking after it feel like second nature.</p><Link href="/#services" className="pill-button">Explore our care <ArrowUpRight size={20} /></Link><span className="brush-instruction"><Sparkles size={18} /> Move or swipe over the tooth. Make it shine.</span></div>
+        <div className="brush-playground" onPointerMove={brush} onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); brush(event); }} onPointerUp={event => { if (event.pointerType !== "mouse") setCursor(null); }} onPointerCancel={() => setCursor(null)} onPointerLeave={() => setCursor(null)}>
+          <span className="tooth-orbit" aria-hidden="true" /><Image src="/images/large-tooth.png" alt="Interactive tooth illustration — move a toothbrush over it to reveal sparkles" fill sizes="(max-width: 800px) 90vw, 500px" className="brushing-tooth" draggable={false} />
+          <span className="tooth-sticker" aria-hidden="true">a little brush,<br /><em>a little sparkle.</em></span>
+          {cursor && <Image className="brush-cursor" src="/images/cursor.png" alt="" width={64} height={64} style={{ left: cursor.x, top: cursor.y }} />}
+          {sparkles.map(sparkle => <Sparkles key={sparkle.id} className="brush-sparkle" size={26} style={{ left: sparkle.x, top: sparkle.y }} aria-hidden="true" />)}
         </div>
       </div>
     </section>
