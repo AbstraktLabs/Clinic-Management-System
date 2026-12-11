@@ -1,39 +1,249 @@
 "use client";
 
+// src/app/components/BrushingHighlight.tsx
+// Purpose: "Good habits, happy teeth" section. An interactive brushing game:
+// the tooth starts stained yellow, and every brush stroke gradually whitens
+// the area it passes over while foam bubbles rise from the brush.
+
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { Sparkles } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { RotateCcw, Sparkles } from "lucide-react";
 
-interface Sparkle { id: number; x: number; y: number; }
+/** Internal canvas resolution; the canvas is scaled to the playground with CSS. */
+const SIZE = 800;
+/** Padding around the tooth inside the canvas. */
+const PAD = 60;
+/** Radius of one brush stamp, in canvas units. */
+const BRUSH_RADIUS = 52;
+/** Opacity added per stamp: low, so a spot whitens over several passes. */
+const BRUSH_STRENGTH = 0.07;
+/** Share of the tooth that must be clean to count as finished. */
+const DONE_AT = 0.92;
+
+interface Bubble { id: number; x: number; y: number; size: number; dx: number; }
+
+function toothRect(img: HTMLImageElement, size: number, pad: number) {
+  const box = size - pad * 2;
+  const scale = Math.min(box / img.naturalWidth, box / img.naturalHeight);
+  const w = img.naturalWidth * scale;
+  const h = img.naturalHeight * scale;
+  return { x: (size - w) / 2, y: (size - h) / 2, w, h };
+}
+
+function makeCanvas(size: number) {
+  const canvas = document.createElement("canvas");
+  canvas.width = size;
+  canvas.height = size;
+  return canvas;
+}
+
+/** Soft round stamp used to paint the clean-mask. */
+function makeBrushStamp() {
+  const stamp = makeCanvas(BRUSH_RADIUS * 2);
+  const ctx = stamp.getContext("2d")!;
+  const gradient = ctx.createRadialGradient(BRUSH_RADIUS, BRUSH_RADIUS, 0, BRUSH_RADIUS, BRUSH_RADIUS, BRUSH_RADIUS);
+  gradient.addColorStop(0, `rgba(0,0,0,${BRUSH_STRENGTH})`);
+  gradient.addColorStop(0.6, `rgba(0,0,0,${BRUSH_STRENGTH * 0.7})`);
+  gradient.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(0, 0, BRUSH_RADIUS * 2, BRUSH_RADIUS * 2);
+  return stamp;
+}
+
+/** The tooth with a yellow stain layer and a few darker blotches, clipped to the tooth shape. */
+function makeStainedTooth(img: HTMLImageElement) {
+  const canvas = makeCanvas(SIZE);
+  const ctx = canvas.getContext("2d")!;
+  const r = toothRect(img, SIZE, PAD);
+  ctx.drawImage(img, r.x, r.y, r.w, r.h);
+  ctx.globalCompositeOperation = "source-atop";
+  ctx.fillStyle = "rgba(214, 168, 62, 0.58)";
+  ctx.fillRect(0, 0, SIZE, SIZE);
+  const blotches = [
+    [0.32, 0.22, 0.16], [0.7, 0.3, 0.14], [0.5, 0.55, 0.2], [0.3, 0.8, 0.1], [0.72, 0.82, 0.1],
+  ];
+  for (const [fx, fy, fr] of blotches) {
+    const cx = r.x + r.w * fx;
+    const cy = r.y + r.h * fy;
+    const radius = r.w * fr;
+    const gradient = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
+    gradient.addColorStop(0, "rgba(150, 105, 30, 0.45)");
+    gradient.addColorStop(1, "rgba(150, 105, 30, 0)");
+    ctx.fillStyle = gradient;
+    ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+  }
+  return canvas;
+}
+
+/** The clean tooth, slightly brightened. */
+function makeCleanTooth(img: HTMLImageElement) {
+  const canvas = makeCanvas(SIZE);
+  const ctx = canvas.getContext("2d")!;
+  const r = toothRect(img, SIZE, PAD);
+  ctx.filter = "brightness(1.06) saturate(0.9)";
+  ctx.drawImage(img, r.x, r.y, r.w, r.h);
+  return canvas;
+}
 
 export default function BrushingHighlight() {
-  const [sparkles, setSparkles] = useState<Sparkle[]>([]);
-  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
-  const timers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
-  const lastSpawn = useRef(0);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const layers = useRef<{
+    stained: HTMLCanvasElement;
+    clean: HTMLCanvasElement;
+    mask: HTMLCanvasElement;
+    scratch: HTMLCanvasElement;
+    stamp: HTMLCanvasElement;
+    toothAlpha: Uint8ClampedArray;
+    probe: HTMLCanvasElement;
+  } | null>(null);
+  const lastPoint = useRef<{ x: number; y: number } | null>(null);
+  const frame = useRef(0);
+  const lastProgressCheck = useRef(0);
+  const lastBubble = useRef(0);
   const nextId = useRef(0);
+  const timers = useRef<Set<ReturnType<typeof setTimeout>>>(new Set());
+
+  const [cursor, setCursor] = useState<{ x: number; y: number } | null>(null);
+  const [bubbles, setBubbles] = useState<Bubble[]>([]);
+  const [progress, setProgress] = useState(0);
+  const done = progress >= DONE_AT;
+
+  const render = useCallback(() => {
+    frame.current = 0;
+    const canvas = canvasRef.current;
+    const l = layers.current;
+    if (!canvas || !l) return;
+    const scratchCtx = l.scratch.getContext("2d")!;
+    scratchCtx.globalCompositeOperation = "source-over";
+    scratchCtx.clearRect(0, 0, SIZE, SIZE);
+    scratchCtx.drawImage(l.clean, 0, 0);
+    scratchCtx.globalCompositeOperation = "destination-in";
+    scratchCtx.drawImage(l.mask, 0, 0);
+
+    const ctx = canvas.getContext("2d")!;
+    ctx.clearRect(0, 0, SIZE, SIZE);
+    ctx.drawImage(l.stained, 0, 0);
+    ctx.drawImage(l.scratch, 0, 0);
+  }, []);
+
+  const scheduleRender = useCallback(() => {
+    if (!frame.current) frame.current = requestAnimationFrame(render);
+  }, [render]);
+
+  const measureProgress = useCallback(() => {
+    const l = layers.current;
+    if (!l) return;
+    const size = l.probe.width;
+    const ctx = l.probe.getContext("2d", { willReadFrequently: true })!;
+    ctx.clearRect(0, 0, size, size);
+    ctx.drawImage(l.mask, 0, 0, size, size);
+    const mask = ctx.getImageData(0, 0, size, size).data;
+    let covered = 0;
+    let total = 0;
+    for (let i = 3; i < mask.length; i += 4) {
+      if (l.toothAlpha[i] > 128) {
+        total += 1;
+        covered += mask[i] / 255;
+      }
+    }
+    setProgress(total ? covered / total : 0);
+  }, []);
 
   useEffect(() => {
+    let cancelled = false;
+    const img = new window.Image();
+    img.src = "/images/large-tooth.png";
+    img.onload = () => {
+      if (cancelled) return;
+      const probe = makeCanvas(100);
+      const probeCtx = probe.getContext("2d", { willReadFrequently: true })!;
+      const pr = toothRect(img, 100, PAD / 8);
+      probeCtx.drawImage(img, pr.x, pr.y, pr.w, pr.h);
+      const toothAlpha = probeCtx.getImageData(0, 0, 100, 100).data;
+      layers.current = {
+        stained: makeStainedTooth(img),
+        clean: makeCleanTooth(img),
+        mask: makeCanvas(SIZE),
+        scratch: makeCanvas(SIZE),
+        stamp: makeBrushStamp(),
+        toothAlpha,
+        probe,
+      };
+      render();
+    };
     const pending = timers.current;
-    return () => pending.forEach(clearTimeout);
-  }, []);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame.current);
+      pending.forEach(clearTimeout);
+    };
+  }, [render]);
+
+  function paint(from: { x: number; y: number }, to: { x: number; y: number }) {
+    const l = layers.current;
+    if (!l) return;
+    const ctx = l.mask.getContext("2d")!;
+    const distance = Math.hypot(to.x - from.x, to.y - from.y);
+    const steps = Math.max(1, Math.ceil(distance / 10));
+    for (let i = 1; i <= steps; i += 1) {
+      const x = from.x + ((to.x - from.x) * i) / steps;
+      const y = from.y + ((to.y - from.y) * i) / steps;
+      ctx.drawImage(l.stamp, x - BRUSH_RADIUS, y - BRUSH_RADIUS);
+    }
+    scheduleRender();
+    const now = performance.now();
+    if (now - lastProgressCheck.current > 200) {
+      lastProgressCheck.current = now;
+      measureProgress();
+    }
+  }
+
+  function spawnBubble(x: number, y: number) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const now = performance.now();
+    if (now - lastBubble.current < 45) return;
+    lastBubble.current = now;
+    const bubble: Bubble = {
+      id: nextId.current++,
+      x: x + (Math.random() - 0.5) * 36,
+      y: y + (Math.random() - 0.5) * 24,
+      size: 10 + Math.random() * 22,
+      dx: (Math.random() - 0.5) * 40,
+    };
+    setBubbles(previous => [...previous.slice(-40), bubble]);
+    const timer = setTimeout(() => {
+      setBubbles(previous => previous.filter(item => item.id !== bubble.id));
+      timers.current.delete(timer);
+    }, 1100);
+    timers.current.add(timer);
+  }
 
   function brush(event: React.PointerEvent<HTMLDivElement>) {
     if (event.pointerType === "touch" && event.buttons === 0) return;
     const rect = event.currentTarget.getBoundingClientRect();
-    const point = { x: event.clientX - rect.left, y: event.clientY - rect.top };
-    setCursor(point);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || Date.now() - lastSpawn.current < 70) return;
-    lastSpawn.current = Date.now();
-    const sparkle = { ...point, id: nextId.current++ };
-    setSparkles(previous => [...previous, sparkle]);
-    const timer = setTimeout(() => {
-      setSparkles(previous => previous.filter(item => item.id !== sparkle.id));
-      timers.current.delete(timer);
-    }, 650);
-    timers.current.add(timer);
+    const local = { x: event.clientX - rect.left, y: event.clientY - rect.top };
+    setCursor(local);
+    const point = { x: (local.x / rect.width) * SIZE, y: (local.y / rect.height) * SIZE };
+    paint(lastPoint.current ?? point, point);
+    lastPoint.current = point;
+    spawnBubble(local.x, local.y);
   }
+
+  function endStroke() {
+    lastPoint.current = null;
+    measureProgress();
+  }
+
+  function reset() {
+    const l = layers.current;
+    if (!l) return;
+    l.mask.getContext("2d")!.clearRect(0, 0, SIZE, SIZE);
+    setProgress(0);
+    render();
+  }
+
+  const percent = Math.min(100, Math.round((progress / DONE_AT) * 100));
 
   return (
     <section className="brushing-section" aria-labelledby="brushing-heading">
@@ -42,21 +252,35 @@ export default function BrushingHighlight() {
           <h2 id="brushing-heading" className="display">Good habits,<br /><span className="mark">happy teeth</span></h2>
           <p>Your smile deserves care between visits too. Brush twice a day for two minutes, floss once a day and see us every six months. We&rsquo;ll handle the rest.</p>
           <Link href="/#services" className="btn btn-dark">Explore our care</Link>
-          <span className="brush-instruction"><Sparkles size={18} /> Move or swipe over the tooth. Make it shine.</span>
+          <span className="brush-instruction"><Sparkles size={18} /> Move or swipe over the tooth to brush the stains away.</span>
+          <div className="brush-progress">
+            <div className="brush-meter" role="progressbar" aria-label="How clean the tooth is" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
+              <span style={{ width: `${percent}%` }} />
+            </div>
+            <span aria-live="polite">{done ? "Squeaky clean!" : `${percent}% clean`}</span>
+            <button type="button" className="brush-reset" onClick={reset} aria-label="Reset the tooth"><RotateCcw size={16} /></button>
+          </div>
         </div>
         <div
-          className="brush-playground"
+          className={`brush-playground${done ? " is-clean" : ""}`}
           onPointerMove={brush}
-          onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); brush(event); }}
-          onPointerUp={event => { if (event.pointerType !== "mouse") setCursor(null); }}
-          onPointerCancel={() => setCursor(null)}
-          onPointerLeave={() => setCursor(null)}
+          onPointerDown={event => { event.currentTarget.setPointerCapture(event.pointerId); lastPoint.current = null; brush(event); }}
+          onPointerUp={event => { endStroke(); if (event.pointerType !== "mouse") setCursor(null); }}
+          onPointerCancel={() => { endStroke(); setCursor(null); }}
+          onPointerLeave={() => { endStroke(); setCursor(null); }}
         >
           <span className="tooth-blob" aria-hidden="true" />
-          <Image src="/images/large-tooth.png" alt="Interactive tooth illustration. Move a toothbrush over it to reveal sparkles" fill sizes="(max-width: 800px) 90vw, 500px" className="brushing-tooth" draggable={false} />
-          <span className="tooth-sticker" aria-hidden="true">a little brush,<br />a little sparkle</span>
+          <canvas ref={canvasRef} width={SIZE} height={SIZE} className="brushing-canvas" role="img" aria-label="A stained tooth. Move a toothbrush over it to brush it white." />
+          <span className="tooth-sticker" aria-hidden="true">{done ? <>squeaky<br />clean!</> : <>a little brush,<br />a lot of shine</>}</span>
           {cursor && <Image className="brush-cursor" src="/images/cursor.png" alt="" width={64} height={64} style={{ left: cursor.x, top: cursor.y }} />}
-          {sparkles.map(sparkle => <Sparkles key={sparkle.id} className="brush-sparkle" size={26} style={{ left: sparkle.x, top: sparkle.y }} aria-hidden="true" />)}
+          {bubbles.map(bubble => (
+            <span
+              key={bubble.id}
+              className="brush-bubble"
+              aria-hidden="true"
+              style={{ left: bubble.x, top: bubble.y, width: bubble.size, height: bubble.size, ["--dx" as string]: `${bubble.dx}px` }}
+            />
+          ))}
         </div>
       </div>
     </section>
