@@ -94,15 +94,6 @@ a, button, input { -webkit-tap-highlight-color: transparent; touch-action: manip
 .hero-sub { font-size: 18px; line-height: 1.45; max-width: 460px; margin: 20px 0 32px; opacity: .92; }
 
 /* Welcome */
-.welcome-section { padding-top: 112px; }
-.welcome-intro { display: grid; grid-template-columns: 1.4fr 1fr; gap: 120px; align-items: start; margin-bottom: 88px; }
-.welcome-intro .display { font-size: clamp(38px, 4.4vw, 62px); }
-.welcome-intro p { font-size: 19px; line-height: 1.4; max-width: 420px; margin-top: 12px; }
-.welcome-split { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
-.welcome-photo { position: relative; min-height: 640px; overflow: hidden; border-radius: 300px 300px 300px 0; background: var(--surface); }
-.welcome-photo img { object-fit: cover; }
-.welcome-card { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 40px; padding: 96px clamp(32px, 5vw, 76px); background: var(--surface); border-radius: 300px 300px 0 300px; }
-.welcome-card p { font-size: clamp(20px, 1.9vw, 27px); line-height: 1.3; }
 
 /* Values */
 .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 1256px; margin: 96px auto 0; }
@@ -270,7 +261,6 @@ a, button, input { -webkit-tap-highlight-color: transparent; touch-action: manip
   .nav-pill a { font-size: 15px; padding-inline: 12px; }
   .nav-book { min-width: 140px; }
   .nav-contact { width: 54px; }
-  .welcome-intro { gap: 64px; }
   .value-card { padding-inline: 24px; }
   .value-card h3 { font-size: 23px; }
   .contact-row { grid-template-columns: 1fr 1fr 1fr; }
@@ -298,12 +288,7 @@ a, button, input { -webkit-tap-highlight-color: transparent; touch-action: manip
   .hero-image { object-position: 72% center; }
   .hero-shade { background: linear-gradient(90deg, rgba(31,74,56,.92), rgba(31,74,56,.7) 70%, rgba(31,74,56,.4)); }
   .dental-hero { align-items: flex-end; }
-  .welcome-section { padding-top: 80px; }
-  .welcome-intro, .emergency-grid, .results-grid, .brushing-grid, .faq-grid, .footer-grid { grid-template-columns: 1fr; gap: 40px; }
-  .welcome-intro { margin-bottom: 56px; }
-  .welcome-split { grid-template-columns: 1fr; }
-  .welcome-photo { min-height: 380px; border-radius: 200px 200px 0 0; }
-  .welcome-card { border-radius: 0 0 40px 40px; padding: 48px 28px 56px; }
+  .emergency-grid, .results-grid, .brushing-grid, .faq-grid, .footer-grid { grid-template-columns: 1fr; gap: 40px; }
   .values-grid { grid-template-columns: 1fr; gap: 16px; margin-top: 56px; }
   .value-card, .value-card:first-child, .value-card:last-child { border-radius: 180px 180px 32px 32px; padding: 56px 28px; }
   .value-icon { margin-bottom: 40px; }
@@ -340,7 +325,6 @@ a, button, input { -webkit-tap-highlight-color: transparent; touch-action: manip
   .display { font-size: clamp(34px, 9.4vw, 44px); }
   .hero-content h1 { font-size: clamp(32px, 9vw, 40px); }
   .hero-sub { font-size: 16px; }
-  .welcome-card p { font-size: 19px; }
   .slider-footer .btn { padding-inline: 28px; }
   .arrow-btn { width: 48px; height: 48px; }
 }
