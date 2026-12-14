@@ -11,7 +11,7 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Chitwan Dental Home — the dentist in Bharatpur you'll tell your family about",
+  title: "Chitwan Dental Home",
   description:
     "A judgement-free dental clinic in Bharatpur, Chitwan. Check-ups, whitening, emergency care, implants and orthodontics.",
 };
