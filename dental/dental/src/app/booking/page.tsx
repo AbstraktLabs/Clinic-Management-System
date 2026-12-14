@@ -116,7 +116,11 @@ function BookingForm() {
     async function loadOutletServicesAndDoctors() {
       if (!form.locationId) return;
 
+
+
+      //test
       try {
+
         setLoadingOutletData(true);
 
         const [servicesRes, doctorsRes] = await Promise.allSettled([
