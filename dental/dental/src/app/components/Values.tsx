@@ -1,3 +1,6 @@
+import { ToothbrushOutline, ToothOutline } from "./Decor";
+import Scribble from "./Scribble";
+
 const values = [
   {
     title: "Comfort\ncomes first",
@@ -34,9 +37,13 @@ const values = [
 export default function Values() {
   return (
     <section id="about" className="values-section section-space" aria-labelledby="values-heading">
+      <div className="deco" aria-hidden="true">
+        <ToothbrushOutline className="deco-svg" />
+        <ToothOutline className="deco-svg deco-small" />
+      </div>
       <div className="site-container">
         <h2 id="values-heading" className="display center">
-          Care that starts with <span className="tick">listening</span>
+          Care that starts with <Scribble variant="circle">listening</Scribble>
         </h2>
         <div className="values-grid">
           {values.map(value => (

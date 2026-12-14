@@ -8,12 +8,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { RotateCcw, Sparkles } from "lucide-react";
+import { CircleRing } from "./Decor";
+import Scribble from "./Scribble";
 
 /** Internal canvas resolution; the canvas is scaled to the playground with CSS. */
 const SIZE = 800;
 /** Padding around the tooth inside the canvas. */
-const PAD = 60;
+const PAD = 120;
 /** Radius of one brush stamp, in canvas units. */
 const BRUSH_RADIUS = 52;
 /** Opacity added per stamp: low, so a spot whitens over several passes. */
@@ -23,11 +24,11 @@ const DONE_AT = 0.92;
 
 interface Bubble { id: number; x: number; y: number; size: number; dx: number; }
 
-function toothRect(img: HTMLImageElement, size: number, pad: number) {
+function toothRect(img: HTMLCanvasElement, size: number, pad: number) {
   const box = size - pad * 2;
-  const scale = Math.min(box / img.naturalWidth, box / img.naturalHeight);
-  const w = img.naturalWidth * scale;
-  const h = img.naturalHeight * scale;
+  const scale = Math.min(box / img.width, box / img.height);
+  const w = img.width * scale;
+  const h = img.height * scale;
   return { x: (size - w) / 2, y: (size - h) / 2, w, h };
 }
 
@@ -36,6 +37,70 @@ function makeCanvas(size: number) {
   canvas.width = size;
   canvas.height = size;
   return canvas;
+}
+
+/**
+ * Copy the tooth image onto a canvas, keeping only the largest solid shape and
+ * cropping to it. This drops stray specks left around the edges of a cut-out PNG.
+ */
+function isolateTooth(img: HTMLImageElement) {
+  const w = img.naturalWidth;
+  const h = img.naturalHeight;
+  const source = document.createElement("canvas");
+  source.width = w;
+  source.height = h;
+  const ctx = source.getContext("2d", { willReadFrequently: true })!;
+  ctx.drawImage(img, 0, 0);
+  const data = ctx.getImageData(0, 0, w, h);
+  const px = data.data;
+  const solid = (i: number) => px[i * 4 + 3] > 128;
+
+  // Label each connected solid region and remember the biggest.
+  const label = new Int32Array(w * h);
+  const queue = new Int32Array(w * h);
+  let best = 0;
+  let bestSize = 0;
+  let next = 0;
+  for (let start = 0; start < w * h; start++) {
+    if (label[start] || !solid(start)) continue;
+    next += 1;
+    let head = 0;
+    let tail = 0;
+    queue[tail++] = start;
+    label[start] = next;
+    while (head < tail) {
+      const i = queue[head++];
+      const x = i % w;
+      const neighbours = [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w];
+      for (const n of neighbours) {
+        if (n < 0 || n >= w * h || label[n] || !solid(n)) continue;
+        label[n] = next;
+        queue[tail++] = n;
+      }
+    }
+    if (tail > bestSize) { bestSize = tail; best = next; }
+  }
+
+  // Clear everything outside the biggest region and find its bounds.
+  let minX = w, minY = h, maxX = 0, maxY = 0;
+  for (let i = 0; i < w * h; i++) {
+    if (label[i] === best) {
+      const x = i % w;
+      const y = (i - x) / w;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (y < minY) minY = y;
+      if (y > maxY) maxY = y;
+    } else {
+      px[i * 4 + 3] = 0;
+    }
+  }
+  ctx.putImageData(data, 0, 0);
+  const out = document.createElement("canvas");
+  out.width = maxX - minX + 1;
+  out.height = maxY - minY + 1;
+  out.getContext("2d")!.drawImage(source, minX, minY, out.width, out.height, 0, 0, out.width, out.height);
+  return out;
 }
 
 /** Soft round stamp used to paint the clean-mask. */
@@ -52,7 +117,7 @@ function makeBrushStamp() {
 }
 
 /** The tooth with a yellow stain layer and a few darker blotches, clipped to the tooth shape. */
-function makeStainedTooth(img: HTMLImageElement) {
+function makeStainedTooth(img: HTMLCanvasElement) {
   const canvas = makeCanvas(SIZE);
   const ctx = canvas.getContext("2d")!;
   const r = toothRect(img, SIZE, PAD);
@@ -77,7 +142,7 @@ function makeStainedTooth(img: HTMLImageElement) {
 }
 
 /** The clean tooth, slightly brightened. */
-function makeCleanTooth(img: HTMLImageElement) {
+function makeCleanTooth(img: HTMLCanvasElement) {
   const canvas = makeCanvas(SIZE);
   const ctx = canvas.getContext("2d")!;
   const r = toothRect(img, SIZE, PAD);
@@ -152,10 +217,11 @@ export default function BrushingHighlight() {
 
   useEffect(() => {
     let cancelled = false;
-    const img = new window.Image();
-    img.src = "/images/large-tooth.png";
-    img.onload = () => {
+    const source = new window.Image();
+    source.src = "/tooth.png";
+    source.onload = () => {
       if (cancelled) return;
+      const img = isolateTooth(source);
       const probe = makeCanvas(100);
       const probeCtx = probe.getContext("2d", { willReadFrequently: true })!;
       const pr = toothRect(img, 100, PAD / 8);
@@ -235,31 +301,16 @@ export default function BrushingHighlight() {
     measureProgress();
   }
 
-  function reset() {
-    const l = layers.current;
-    if (!l) return;
-    l.mask.getContext("2d")!.clearRect(0, 0, SIZE, SIZE);
-    setProgress(0);
-    render();
-  }
-
-  const percent = Math.min(100, Math.round((progress / DONE_AT) * 100));
-
   return (
     <section className="brushing-section" aria-labelledby="brushing-heading">
+      <div className="deco" aria-hidden="true">
+        <CircleRing className="deco-svg" />
+      </div>
       <div className="site-container brushing-grid">
         <div className="brushing-copy">
-          <h2 id="brushing-heading" className="display">Good habits,<br /><span className="mark">happy teeth</span></h2>
+          <h2 id="brushing-heading" className="display">Good habits,<br /><Scribble>happy teeth</Scribble></h2>
           <p>Your smile deserves care between visits too. Brush twice a day for two minutes, floss once a day and see us every six months. We&rsquo;ll handle the rest.</p>
           <Link href="/#services" className="btn btn-dark">Explore our care</Link>
-          <span className="brush-instruction"><Sparkles size={18} /> Move or swipe over the tooth to brush the stains away.</span>
-          <div className="brush-progress">
-            <div className="brush-meter" role="progressbar" aria-label="How clean the tooth is" aria-valuemin={0} aria-valuemax={100} aria-valuenow={percent}>
-              <span style={{ width: `${percent}%` }} />
-            </div>
-            <span aria-live="polite">{done ? "Squeaky clean!" : `${percent}% clean`}</span>
-            <button type="button" className="brush-reset" onClick={reset} aria-label="Reset the tooth"><RotateCcw size={16} /></button>
-          </div>
         </div>
         <div
           className={`brush-playground${done ? " is-clean" : ""}`}

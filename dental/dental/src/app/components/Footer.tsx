@@ -33,13 +33,11 @@ export default function Footer({ tenantSlug = "chitwan-dental-home" }: { tenantS
             <address>{site.addressLines.map(line => <span key={line}>{line}</span>)}</address>
             <div>{site.hours.map(line => <span key={line}>{line}</span>)}</div>
           </div>
-          <p className="footer-disclaimer">Disclaimer: any surgical or invasive procedure carries risks. Before proceeding, you should seek a second opinion from an appropriately qualified dental surgeon.</p>
+
         </div>
       </div>
       <div className="site-container footer-legal">
-        <nav aria-label="Legal">
-          <Link href={`/login?tenant=${tenantSlug}`}>Staff portal</Link>
-        </nav>
+
       </div>
       <div className="site-container footer-bottom">
         <span>{site.name} © {new Date().getFullYear()}</span>

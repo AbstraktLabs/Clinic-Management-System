@@ -53,7 +53,6 @@ export default function Navbar() {
         </Link>
         <div className="nav-pill">{site.navLinks.map(link => <Link key={link.href} href={link.href}>{link.label}</Link>)}</div>
         <div className="nav-actions">
-          <a href={site.phoneHref} className="nav-contact" aria-label={`Call us on ${site.phoneDisplay}`}><Phone size={20} fill="currentColor" strokeWidth={0} /></a>
           <Link href="/booking" className="btn btn-accent nav-book">Book now</Link>
         </div>
         <button className="menu-toggle" type="button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls="mobile-navigation" onClick={() => setOpenPath(mobileOpen ? null : pathname)}>{mobileOpen ? <X /> : <Menu />}</button>

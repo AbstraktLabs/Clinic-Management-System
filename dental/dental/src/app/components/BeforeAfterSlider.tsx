@@ -33,9 +33,9 @@ export default function BeforeAfterSlider({
         <div className="results-copy">
           <h2 id="results-heading" className="display">{heading}</h2>
           <p>{subtext}</p>
-          <div className="comparison-hint"><ArrowLeftRight size={21} /><span>A little slide. A different smile.</span></div>
+
           <Link href="/booking?service=Teeth%20whitening" className="btn btn-dark">Book a consultation</Link>
-          <p className="results-note">Every smile is different. Individual results vary.</p>
+
         </div>
         <div className="results-visual">
           <span className="results-sticker" aria-hidden="true">A reason<br />to smile <Sparkles size={18} /></span>

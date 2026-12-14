@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import { site } from "@/lib/site";
+import { ToothbrushOutline, ToothOutline } from "./Decor";
+import Scribble from "./Scribble";
 
 const faqs = [
   {
@@ -36,8 +38,12 @@ export default function Faq() {
 
   return (
     <section id="faq" className="faq-section section-space" aria-labelledby="faq-heading">
+      <div className="deco" aria-hidden="true">
+        <ToothbrushOutline className="deco-svg" />
+        <ToothOutline className="deco-svg deco-small" />
+      </div>
       <div className="site-container faq-grid">
-        <h2 id="faq-heading" className="display">Questions?<br />We&rsquo;ve got answers</h2>
+        <h2 id="faq-heading" className="display">Questions?<br />We&rsquo;ve got <Scribble variant="circle">answers</Scribble></h2>
         <div className="faq-list">
           {faqs.map((item, i) => {
             const isOpen = open === i;

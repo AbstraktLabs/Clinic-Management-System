@@ -19,6 +19,7 @@ export const site = {
     instagram: "https://www.instagram.com/",
   },
   navLinks: [
+    { label: "Home", href: "/" },
     { label: "About", href: "/#about" },
     { label: "Treatments", href: "/#services" },
     { label: "Dentists", href: "/#dentist" },
