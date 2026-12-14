@@ -22,6 +22,8 @@ import {
   Layers,
   ImagePlus,
   X,
+  Eye,
+  EyeOff,
 } from "lucide-react";
 
 const STATUSES = ["Active", "Suspended", "Cancelled"] as const;
@@ -173,6 +175,7 @@ export default function OrganizationsPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [slugTouched, setSlugTouched] = useState(false);
+  const [showOwnerPassword, setShowOwnerPassword] = useState(false);
 
   const [selectedOrg, setSelectedOrg] = useState<Organization | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Organization | null>(null);
@@ -953,15 +956,29 @@ export default function OrganizationsPage() {
                       <IdCard className="h-3.5 w-3.5" strokeWidth={2} />
                       Outlet Password
                     </span>
-                    <input
-                      required
-                      minLength={8}
-                      type="password"
-                      value={form.ownerPassword}
-                      onChange={(e) => update("ownerPassword", e.target.value)}
-                      placeholder="At least 8 characters"
-                      className={inputClass}
-                    />
+                    <div className="relative">
+                      <input
+                        required
+                        minLength={8}
+                        type={showOwnerPassword ? "text" : "password"}
+                        value={form.ownerPassword}
+                        onChange={(e) => update("ownerPassword", e.target.value)}
+                        placeholder="At least 8 characters"
+                        className={`${inputClass} pr-11`}
+                      />
+                      <button
+                        type="button"
+                        onClick={() => setShowOwnerPassword((v) => !v)}
+                        aria-label={showOwnerPassword ? "Hide password" : "Show password"}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-slate-600"
+                      >
+                        {showOwnerPassword ? (
+                          <EyeOff className="h-4 w-4" strokeWidth={2} />
+                        ) : (
+                          <Eye className="h-4 w-4" strokeWidth={2} />
+                        )}
+                      </button>
+                    </div>
                   </label>
                 )}
 

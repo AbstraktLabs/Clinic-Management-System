@@ -1,24 +1,19 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist } from "next/font/google";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
-
+import Motion from "./components/Motion";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Chitwan Dental Home",
+  title: "Chitwan Dental Home — the dentist in Bharatpur you'll tell your family about",
   description:
-    "High-quality dental care using modern technology and a patient-first approach.",
+    "A judgement-free dental clinic in Bharatpur, Chitwan. Check-ups, whitening, emergency care, implants and orthodontics.",
 };
 
 export default function RootLayout({
@@ -28,8 +23,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`} suppressHydrationWarning={true}>
+      <body className={`${geistSans.variable} antialiased`} suppressHydrationWarning={true}>
         <Navbar /> {children} <Footer />
+        <Motion />
       </body>
     </html>
   );
