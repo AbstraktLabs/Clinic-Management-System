@@ -135,7 +135,19 @@ a, button, input { -webkit-tap-highlight-color: transparent; touch-action: manip
 /* Services */
 .service-card { flex: 0 0 calc((100% - 48px) / 4); scroll-snap-align: start; display: flex; flex-direction: column; overflow: hidden; background: var(--green); color: var(--white); border-radius: 40px 40px 50% 50% / 40px 40px 30% 30%; transition: transform .25s; }
 .service-card:hover { transform: translateY(-6px); }
-.service-copy { padding: 44px 24px 32px; text-align: center; min-height: 210px; }
+.services-section .section-head { flex-direction: column; align-items: center; gap: 28px; margin-bottom: 32px; }
+.service-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.service-filters button { padding: 10px 20px; border: 1px solid var(--green); border-radius: 100px; color: var(--green); cursor: pointer; }
+.service-filters button:hover, .service-filters button[aria-pressed="true"] { background: var(--green); color: var(--white); }
+.services-track { justify-content: safe center; }
+.services-section .carousel:not(:has(.service-card:nth-child(2))) .carousel-arrow { display: none; }
+@media (min-width: 801px) {
+  .services-section .carousel:not(:has(.service-card:nth-child(3))) .carousel-arrow { display: none; }
+}
+@media (min-width: 1101px) {
+  .services-section .carousel:not(:has(.service-card:nth-child(5))) .carousel-arrow { display: none; }
+}
+.service-copy { padding: 44px 24px 32px; text-align: center; flex: 1; }
 .service-copy h3 { font-size: 22px; font-weight: 600; margin-bottom: 16px; }
 .service-copy p { font-size: 16px; line-height: 1.4; }
 .service-image { position: relative; aspect-ratio: 470 / 420; overflow: hidden; border-radius: 50% 50% 45% 45% / 56% 56% 50% 50%; background: var(--surface); }

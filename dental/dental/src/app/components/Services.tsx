@@ -21,7 +21,7 @@ function getFallbackImage(name: string, category?: string | null): string {
 export interface ServiceItem {
   id?: string;
   label: string;
-  description: string;
+  description?: string;
   category?: string | null;
   image: string;
 }
@@ -37,6 +37,9 @@ interface PublicTreatment {
 export default function Services({ tenantSlug }: { tenantSlug?: string }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [services, setServices] = useState<ServiceItem[]>([]);
+  const [category, setCategory] = useState("");
+  const categories = [...new Set(services.map(item => item.category).filter((name): name is string => !!name))];
+  const visibleServices = category ? services.filter(item => item.category === category) : services;
   const [loading, setLoading] = useState(true);
   const activeTenantSlug = tenantSlug || process.env.NEXT_PUBLIC_TENANT_SLUG || "chitwan-dental";
 
@@ -47,11 +50,12 @@ export default function Services({ tenantSlug }: { tenantSlug?: string }) {
         const res = await getPublicServices({ tenantSlug: activeTenantSlug });
         const items = res?.data?.data?.treatments;
         if (isMounted && Array.isArray(items)) {
+          setCategory("");
           setServices(items.map((t: PublicTreatment) => ({
             id: t.id,
             label: t.name,
-            description: t.description || "Ask our team how this treatment can help your smile.",
-            category: t.category,
+            description: t.description?.trim(),
+            category: t.category?.trim(),
             image: t.imageUrl || getFallbackImage(t.name, t.category),
           })));
         }
@@ -81,6 +85,15 @@ export default function Services({ tenantSlug }: { tenantSlug?: string }) {
       </div>
       <div className="site-container section-head">
         <h2 id="services-heading" className="display">Treatments for every stage of your smile</h2>
+        {categories.length > 0 && (
+          <div className="service-filters" role="group" aria-label="Filter treatments by category">
+            {["", ...categories].map(name => (
+              <button key={name} type="button" aria-pressed={category === name} onClick={() => setCategory(name)}>
+                {name || "All treatments"}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
       <div className="site-container carousel">
         {loading ? (
@@ -90,13 +103,13 @@ export default function Services({ tenantSlug }: { tenantSlug?: string }) {
         ) : (
           <>
             <button type="button" className="arrow-btn carousel-arrow carousel-prev" onClick={() => scroll(-1)} aria-label="Previous treatments"><ArrowLeft size={20} strokeWidth={1.5} /></button>
-            <div ref={trackRef} className="services-track" tabIndex={0} aria-label="Treatments">
-              {services.map((item, i) => (
+            <div key={category} ref={trackRef} className="services-track" tabIndex={0} aria-label="Treatments">
+              {visibleServices.map((item, i) => (
                 <Link key={`${item.id || item.label}-${i}`} href={`/booking?service=${encodeURIComponent(item.label)}`} className="service-card">
                   <div className="service-copy">
                     <h3>{item.label}</h3>
                     {item.category && <p>{item.category}</p>}
-                    <p>{item.description}</p>
+                    {item.description && <p>{item.description}</p>}
                   </div>
                   <div className="service-image">
                     <Image src={item.image} alt="" fill sizes="(max-width: 800px) 85vw, 470px" />
