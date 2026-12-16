@@ -18,15 +18,11 @@ function getFallbackImage(name: string, category?: string | null): string {
   return "/images/services/aesthetic-dentistry.png";
 }
 
-function describe(category?: string | null, durationMinutes?: number | null): string {
-  const parts = [category, durationMinutes ? `${durationMinutes} min appointment` : null].filter(Boolean);
-  return parts.length ? parts.join(" · ") : "Ask our team how this treatment can help your smile.";
-}
-
 export interface ServiceItem {
   id?: string;
   label: string;
   description: string;
+  category?: string | null;
   image: string;
 }
 
@@ -35,7 +31,6 @@ interface PublicTreatment {
   name: string;
   description?: string | null;
   category?: string | null;
-  durationMinutes?: number | null;
   imageUrl?: string | null;
 }
 
@@ -55,7 +50,8 @@ export default function Services({ tenantSlug }: { tenantSlug?: string }) {
           setServices(items.map((t: PublicTreatment) => ({
             id: t.id,
             label: t.name,
-            description: t.description || describe(t.category, t.durationMinutes),
+            description: t.description || "Ask our team how this treatment can help your smile.",
+            category: t.category,
             image: t.imageUrl || getFallbackImage(t.name, t.category),
           })));
         }
@@ -99,6 +95,7 @@ export default function Services({ tenantSlug }: { tenantSlug?: string }) {
                 <Link key={`${item.id || item.label}-${i}`} href={`/booking?service=${encodeURIComponent(item.label)}`} className="service-card">
                   <div className="service-copy">
                     <h3>{item.label}</h3>
+                    {item.category && <p>{item.category}</p>}
                     <p>{item.description}</p>
                   </div>
                   <div className="service-image">
